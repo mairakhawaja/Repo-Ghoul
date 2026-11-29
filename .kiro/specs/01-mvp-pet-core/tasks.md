@@ -14,7 +14,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Example tests with fixed numbers, including the broken-scenario example (health 16).
 - [x] 4. Weighted health with renormalization [R2.1, R2.8]
   - Absent or unknown signals are excluded and reported with reasons.
-- [ ] 5. Unchecked branch [R2.9]
+- [x] 5. Unchecked branch [R2.9]
   - All six unknown returns `{ kind: 'unchecked' }`; tests for the reasons and for no mood/score fields.
 - [ ] 6. Mood, ghoul latch, revived [R2.5]
   - Thresholds 75/50/25, enter ghoul below 25, leave at 60+ with `revived`. Table-driven tests.

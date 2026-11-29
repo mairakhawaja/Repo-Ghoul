@@ -21,3 +21,4 @@ Running log of how each Kiro feature was used, what surprised me, and what went 
 - [task 2] Core types and JSON logger written from the design doc. Kiro feature: spec design.md was the contract, so no design decisions during coding. Problem: `process` needed `types: ["node"]` in tsconfig; fixed. (Docs hook not active yet, edited by hand.)
 - [task 3] Six stat formulas with example tests. Kiro feature: steering `health-rules.md` as the source of numbers. Found a contradiction: the rules table said "unknown = 50" for tests while the approved design excludes unknown signals; fixed the steering doc to follow the design.
 - [task 4] computeStats and computeHealth. Kiro feature: design.md example. Mistake caught by the test: my broken example deps input gave 80, not 20; changed the demo plan to 10 outdated + 2 high-severity packages.
+- [task 5] uncheckedIfAllUnknown returns reasons and no score. Kiro feature: requirement R2.9 turned into an acceptance test. No surprises.
