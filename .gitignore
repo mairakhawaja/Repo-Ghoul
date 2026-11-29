@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+.env
+.env.*
+.DS_Store
+*.tsbuildinfo
+# Pet state of the scanned project (never ignore .kiro/)
+.repoghoul/

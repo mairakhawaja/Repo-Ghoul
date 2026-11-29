@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Update docs and commit when a spec task completes",
+      "trigger": "PostTaskExec",
+      "description": "After each spec task, update project status, changelog and the Kiro journal, then make one local commit. Never pushes.",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task just finished. Before moving on: (1) in docs/project-status.md update the 'Last updated' date, the phase line and any decision or plan row the task changed; (2) add one bullet under 'Unreleased' in docs/changelog.md describing what the task delivered; (3) append one dated line to docs/kiro-journal.md in the form '- [task N] what was done; Kiro feature used; surprise or problem (or none)'. Keep each edit short, factual and limited to this task. Do not rewrite existing entries. (4) Then make one local commit for the task: run `git status --short` to check only intended files changed, `git add` those files (never secrets, `.env*`, or `node_modules`), and `git commit -m \"task N: <short imperative summary>\"`. Do not push, amend or force anything. If the tests for the task are failing, do not commit; say why instead."
+      }
+    }
+  ]
+}

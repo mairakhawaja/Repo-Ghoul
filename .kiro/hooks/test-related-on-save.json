@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run related Vitest tests on save",
+      "trigger": "PostFileSave",
+      "description": "When a TypeScript file in packages/ or apps/ is saved, run the Vitest tests related to it.",
+      "matcher": "(^|/)(packages|apps)/.+\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A TypeScript file under packages/ or apps/ was just saved. Run `npx vitest related --run <saved file path>` from the repo root (skip silently if Vitest is not installed yet). If a test fails, report which test and why in one or two sentences, and fix it only if your last change caused it. If tests pass, say nothing."
+      }
+    }
+  ]
+}

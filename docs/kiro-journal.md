@@ -1,0 +1,20 @@
+# Kiro journal
+
+Running log of how each Kiro feature was used, what surprised me, and what went wrong. Source for the write-up.
+
+## 2026-11-29
+- **Steering:** wrote 6 focused files (product, tech, structure, pet-personality, health-rules, accessibility). Health rules double as the contract for property tests.
+- **Specs:** started `01-mvp-pet-core` with requirements.
+- **Surprises:** none yet.
+- **Problems:** workspace root was initially the parent folder of the repo. Reopened with the repo as root. Local Node is 22, project targets 24.
+
+## Hooks created (2026-11-29)
+- **Hook `docs-on-task-complete`** (trigger PostTaskExec, agent action): after each spec task, updates `project-status.md` and `changelog.md` and appends a line to this journal. Replaces the manual journal/status tasks (9, 19, 29). Why: manual docs steps were the first thing I would skip under time pressure.
+- **Hook `test-related-on-save`** (trigger PostFileSave, matcher `packages/**` and `apps/**` `.ts/.tsx`, agent action): runs `vitest related` for the saved file and reports regressions. I used an agent action instead of a command because stdout of command hooks is not forwarded on file save, so failures would have been invisible.
+- **To verify:** hooks only become active on the next session start, so neither fired in the session where I created them. I do not yet know the hook stdin fields or whether saves made by the agent itself trigger PostFileSave. Check at the start of the next session and record the result here.
+- **Spec change:** merged the Vet agent, MCP server and remaining hooks into one spec (`02-vet-agent-and-mcp`) to fit the Dec 2 budget. Accessibility organ is now spec 03, badge 04, Action/Power 05.
+
+## Task 1 (2026-11-29)
+- [task 1] Scaffolded the monorepo; installed Node 24 with nvm (machine had 22). Kiro features: steering (tech.md) guided the stack, spec tasks drove the order. The docs hook was created in this session so it did not run; I updated docs by hand this once. No surprises.
+- **Hook location bug:** the hook tool wrote `.kiro/hooks/*` to the parent folder (`/Users/stemingup/Repo Ghoul`) instead of the repo root, because my session's workspace root was the parent. Caught it before the first commit and moved the files into the repo. Lesson: after creating config with a tool, check the file landed inside the repo.
+- **Hook change:** `docs-on-task-complete` now also makes one local commit per task (`task N: summary`). It never pushes. Pushes are done by hand at the end of a session, because Kiro has no session-end trigger (`Stop` fires after every agent turn).
