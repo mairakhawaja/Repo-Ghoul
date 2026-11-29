@@ -30,7 +30,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
 - [ ] 10. Deploy "hello, Mulch" first [R6.1]
   - Minimal Vite + React page and `api/hello.ts` returning `{ ok: true }`. Create the Vercel project from the GitHub repo with Node 24. Confirm the public URL and the API route work logged out.
   - Done when: URL loads in a private window. Record any deploy issues in the journal.
-- [ ] 11. Collectors: recency and todos [R1.1, R1.2]
+- [x] 11. Collectors: recency and todos [R1.1, R1.2]
   - Tests use tiny temp git repos.
 - [ ] 12. Collector: thin accessibility check [R1.1, R1.2]
   - Static scan of `.html`, `.jsx`, `.tsx` from `git ls-files` for `<img` without `alt` (`alt=""` is fine; handle multi-line tags and `{...props}` spreads by counting only tags with no `alt` attribute and no spread). Tests for each case.
