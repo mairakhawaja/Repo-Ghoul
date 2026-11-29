@@ -23,3 +23,4 @@ Running log of how each Kiro feature was used, what surprised me, and what went 
 - [task 4] computeStats and computeHealth. Kiro feature: design.md example. Mistake caught by the test: my broken example deps input gave 80, not 20; changed the demo plan to 10 outdated + 2 high-severity packages.
 - [task 5] uncheckedIfAllUnknown returns reasons and no score. Kiro feature: requirement R2.9 turned into an acceptance test. No surprises.
 - [task 6] decideMood with hysteresis (enter below 25, leave at 60+). Kiro feature: health-rules.md table became a table-driven test. No surprises.
+- [task 7] evaluate() assembled from stats, mood, XP, stage, symptoms. Kiro feature: tasks.md kept this small after trimming XP. My test arithmetic was wrong once (76 XP is a cap, not an elder); the code was right.

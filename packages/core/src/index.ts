@@ -4,3 +4,6 @@ export * from './engine/stats.js';
 export * from './engine/health.js';
 export * from './engine/evaluate.js';
 export * from './engine/mood.js';
+export * from './engine/progress.js';
+export * from './engine/symptoms.js';
+export * from './engine/symptom-text.js';
