@@ -15,3 +15,4 @@
 - Task 8: fast-check property tests for the engine (range, monotonic improvement, determinism, ghoul latch, unchecked, XP).
 - Task 10 (code): minimal "Hello, Mulch" Vite + React page and `/api/hello` route in `apps/web`.
 - Task 11: scanner package with recency and TODO collectors, git/exec helpers, temp-repo test utilities.
+- Task 12: basic image check (images without alt in HTML/JSX/TSX) as the MVP accessibility signal.
