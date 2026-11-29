@@ -8,3 +8,4 @@
 - Task 3: stat formulas per signal with clamping and rounding.
 - Added hooks `docs-on-task-complete` and `test-related-on-save`.
 - Added outline for spec `02-vet-agent-and-mcp`.
+- Task 4: weighted health with renormalization.

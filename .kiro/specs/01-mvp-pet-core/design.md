@@ -87,7 +87,7 @@ The scanner stays offline except for what `npm outdated` and `npm audit` do (R1.
 | Scenario | Commit content | Target |
 |---|---|---|
 | healthy | Tests pass, deps current, no lint errors, 0 TODOs, image has alt | health >= 75 |
-| broken | All tests fail, 8+ outdated deps incl. one vulnerable, 20+ lint errors, 25+ TODOs, 6 images without alt | health <= 16 (margin of 9 under the ghoul line) |
+| broken | All tests fail, 10 outdated deps incl. 2 high-severity vulnerabilities, 20+ lint errors, 25+ TODOs, 6 images without alt | health <= 16 (margin of 9 under the ghoul line) |
 | healed | Back to healthy-like state | health >= 60 (revived after broken) |
 
 Why this is feasible: all six signals now count (weights sum to 1.0). Energy stays at 100 because the commits are fresh, which adds 10 points. Example broken scan: tests 0, deps 20, lint 0, todos 0, recency 100, a11y 10 (6 images without alt, 100 - 6x15 = 10). Health = 0 + 4 + 0 + 0 + 10 + 1.5 = 15.5, which rounds to 16. This leaves 9 points of margin, so the ghoul no longer depends on all of the other signals being at zero. The `scenarios` test requires broken health <= 20 to keep that margin.
