@@ -7,7 +7,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - npm workspaces (`packages/core`, `packages/scanner`, `packages/cli`, `apps/web` later), TypeScript strict ESM, Vitest, ESLint, Prettier, `.nvmrc` = 24, `engines`.
   - Add `LICENSE` (MIT), `.gitignore` that does NOT ignore `.kiro/`, minimal `README.md`.
   - Done when: `npm test` runs (empty) and `git check-ignore .kiro` prints nothing. Install Node 24 first (machine has 22).
-- [ ] 2. Core types and log helper [R2]
+- [x] 2. Core types and log helper [R2]
   - `Signals`, `SignalResult`, `PetState`, `Symptom`, `Mood`, `Stage`; `log()` JSON-lines helper.
 - [ ] 3. Stat formulas [R2.1, R2.3]
   - One function per signal (tests, deps, lint, todos, recency, a11y) per `health-rules.md`. Clamp and round.
