@@ -10,3 +10,4 @@
 - Added outline for spec `02-vet-agent-and-mcp`.
 - Task 4: weighted health with renormalization.
 - Task 5: unchecked state when every signal is unknown.
+- Task 6: mood thresholds, ghoul latch and revived state.

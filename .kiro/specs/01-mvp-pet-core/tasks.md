@@ -16,7 +16,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Absent or unknown signals are excluded and reported with reasons.
 - [x] 5. Unchecked branch [R2.9]
   - All six unknown returns `{ kind: 'unchecked' }`; tests for the reasons and for no mood/score fields.
-- [ ] 6. Mood, ghoul latch, revived [R2.5]
+- [x] 6. Mood, ghoul latch, revived [R2.5]
   - Thresholds 75/50/25, enter ghoul below 25, leave at 60+ with `revived`. Table-driven tests.
 - [ ] 7. Stages and symptoms [R2.6, R2.7]
   - Minimal XP: +1 per issue fixed between scans (per signal, only if present in both scans). Stages at 0/10/30/80. No caps, no bonuses.
