@@ -12,3 +12,4 @@
 - Task 5: unchecked state when every signal is unknown.
 - Task 6: mood thresholds, ghoul latch and revived state.
 - Task 7: evaluate() with stages, minimal XP and plain-language symptoms.
+- Task 8: fast-check property tests for the engine (range, monotonic improvement, determinism, ghoul latch, unchecked, XP).

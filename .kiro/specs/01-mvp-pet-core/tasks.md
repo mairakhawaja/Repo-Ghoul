@@ -21,7 +21,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
 - [x] 7. Stages and symptoms [R2.6, R2.7]
   - Minimal XP: +1 per issue fixed between scans (per signal, only if present in both scans). Stages at 0/10/30/80. No caps, no bonuses.
   - Symptom text from a lookup table in `symptom-text.ts`.
-- [ ] 8. Property tests with fast-check [R2.2, R2.3, R2.4]
+- [x] 8. Property tests with fast-check [R2.2, R2.3, R2.4]
   - Health and stats always integers 0-100; improving one signal never lowers health; same inputs give identical output; ghoul only exits at 60+; all-unknown always `unchecked`.
 - [ ] 9. Hook check
   - No manual docs work. Confirm `docs-on-task-complete` updated `project-status.md`, `changelog.md` and the journal after tasks 1-8, and that `test-related-on-save` fired on a save. If a hook did not fire, note it in the journal and fix the hook.
