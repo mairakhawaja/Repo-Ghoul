@@ -16,3 +16,4 @@
 - Task 10 (code): minimal "Hello, Mulch" Vite + React page and `/api/hello` route in `apps/web`.
 - Task 11: scanner package with recency and TODO collectors, git/exec helpers, temp-repo test utilities.
 - Task 12: basic image check (images without alt in HTML/JSX/TSX) as the MVP accessibility signal.
+- Task 13: lint (ESLint JSON) and dependency (npm outdated + audit) collectors with injectable runner.

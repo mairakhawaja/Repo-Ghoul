@@ -34,7 +34,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Tests use tiny temp git repos.
 - [x] 12. Collector: thin accessibility check [R1.1, R1.2]
   - Static scan of `.html`, `.jsx`, `.tsx` from `git ls-files` for `<img` without `alt` (`alt=""` is fine; handle multi-line tags and `{...props}` spreads by counting only tags with no `alt` attribute and no spread). Tests for each case.
-- [ ] 13. Collectors: lint and deps [R1.1, R1.2, R1.3]
+- [x] 13. Collectors: lint and deps [R1.1, R1.2, R1.3]
   - `eslint -f json`; `npm outdated --json` and `npm audit --json` (exit code 1 is normal). Missing tool becomes `unknown` with a reason.
 - [ ] 14. Collector: tests [R1.1, R1.2]
   - Run `npm test` with JSON reporter for Vitest/Jest; no script gives 0/0. Timeout 120s.
