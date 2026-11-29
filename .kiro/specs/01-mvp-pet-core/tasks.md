@@ -9,7 +9,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Done when: `npm test` runs (empty) and `git check-ignore .kiro` prints nothing. Install Node 24 first (machine has 22).
 - [x] 2. Core types and log helper [R2]
   - `Signals`, `SignalResult`, `PetState`, `Symptom`, `Mood`, `Stage`; `log()` JSON-lines helper.
-- [ ] 3. Stat formulas [R2.1, R2.3]
+- [x] 3. Stat formulas [R2.1, R2.3]
   - One function per signal (tests, deps, lint, todos, recency, a11y) per `health-rules.md`. Clamp and round.
   - Example tests with fixed numbers, including the broken-scenario example (health 16).
 - [ ] 4. Weighted health with renormalization [R2.1, R2.8]

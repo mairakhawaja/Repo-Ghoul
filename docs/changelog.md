@@ -5,5 +5,6 @@
 - Drafted requirements, design and tasks for spec `01-mvp-pet-core`; thin image-alt check moved into the MVP; XP simplified.
 - Task 1: monorepo scaffold (npm workspaces, TS strict, Vitest, ESLint, Prettier, MIT license, Node 24).
 - Task 2: core types (`Signals`, `PetState`, moods, stages) and JSON-lines logger.
+- Task 3: stat formulas per signal with clamping and rounding.
 - Added hooks `docs-on-task-complete` and `test-related-on-save`.
 - Added outline for spec `02-vet-agent-and-mcp`.

@@ -4,7 +4,7 @@ Each signal becomes a 0-100 stat (100 is best). Overall health is a weighted ave
 
 | Stat | Signal | Score |
 |---|---|---|
-| Heart | tests | CI/local pass = 100; else 100 - 100*failed/total; no tests = 40; unknown = 50 |
+| Heart | tests | CI/local pass = 100; else 100 - 100*failed/total; no tests = 40 |
 | Diet | dependencies | 100 - 4 per outdated - 10 moderate vuln - 20 high - 30 critical (floor 0) |
 | Hygiene | lint | 100 - 5 per error - 1 per warning (floor 0) |
 | Weight | TODO/FIXME/HACK count | 100 - 4 per item (floor 0) |
