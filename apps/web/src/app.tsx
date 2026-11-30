@@ -4,6 +4,7 @@ import { useScenario } from './features/demo/useScenario.js';
 import { PetStage } from './features/pet/PetStage.js';
 import { StatList } from './features/pet/StatList.js';
 import { SymptomList } from './features/symptoms/SymptomList.js';
+import { VetPanel } from './features/symptoms/VetPanel.js';
 import { UncheckedPanel } from './features/symptoms/UncheckedPanel.js';
 
 export function App() {
@@ -38,6 +39,7 @@ export function App() {
                 <div className="stack">
                   <StatList pet={showing.pet} />
                   <SymptomList symptoms={showing.pet.symptoms} />
+                  <VetPanel symptoms={showing.pet.symptoms} commit={showing.commit} />
                 </div>
               </div>
             ) : (

@@ -68,7 +68,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Sorted worst first, plain language, next step.
 - [x] 25. Demo controls and provenance [R5.1-5.4, R5.6, R5.7]
   - Break it, Heal it, Reset as buttons with `aria-pressed`; commit link; demo-mode note; error and retry state.
-- [ ] 26. Vet panel [R4.6]
+- [x] 26. Vet panel [R4.6]
   - Copyable prompt built from symptoms. (The Vet agent itself is spec 02.)
 - [ ] 27. Playwright tests [R4.7, R4.8, R5]
   - Limited to: Break → ghoul, Heal → revived, Reset, axe on all three scenarios, and 360px (no horizontal overflow, 44px targets). No other end-to-end tests.
