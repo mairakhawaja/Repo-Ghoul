@@ -72,7 +72,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Copyable prompt built from symptoms. (The Vet agent itself is spec 02.)
 - [x] 27. Playwright tests [R4.7, R4.8, R5]
   - Limited to: Break → ghoul, Heal → revived, Reset, axe on all three scenarios, and 360px (no horizontal overflow, 44px targets). No other end-to-end tests.
-- [ ] 28. Deploy and verify [R6]
+- [x] 28. Deploy and verify [R6]
   - Production deploy, check logged out in a private window and at 360px, check `.kiro/` visible on GitHub.
 - [x] 29. Hook check and architecture doc
   - Confirm the docs hook covered tasks 20-28. Write `docs/architecture.md` (one page: diagram from design, package map, data flow). This is the only manual docs task.
