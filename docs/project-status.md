@@ -1,13 +1,13 @@
 # Project status
 
-Last updated: 2026-11-29 (task 16 done)
+Last updated: 2026-11-29 (task 18 done)
 
 ## Snapshot
 - Hackathon: Kiroween 2026, category Resurrection. Deadline Fri 2026-12-04, 2:00 pm PT. Target submit: Dec 4 by 10:00 am PT (Dec 3 evening if possible).
 - Live URL: https://repo-ghoul-web.vercel.app/ (API `/api/hello` verified logged out)
 - Pet: **Mulch**, the Spore Sprite (pixel SVG, spooky-cute).
 - Capacity: about 5 h/day. Build days left: Nov 29, Nov 30, Dec 1, Dec 2 (about 20 h). Dec 3 is video and write-up.
-- Phase: tasks 1-17 done; live site verified. Next: 18 (scenario build script), 19, then web tasks 20-29. Hook check (task 9) still open.
+- Phase: tasks 1-18 done; scenarios generated from the real demo commits (healthy 100, broken 16 ghoul, healed 99 revived). Next: 19, then web tasks 20-29. Hook check (task 9) still open.
 
 ## Decisions and defaults (assumptions to veto)
 | Topic | Decision |

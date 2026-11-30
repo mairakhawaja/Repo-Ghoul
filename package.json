@@ -17,7 +17,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc -b --noEmit false --pretty",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "scenarios": "node scripts/build-scenarios.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

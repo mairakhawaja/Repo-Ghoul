@@ -1,0 +1,87 @@
+{
+  "scenario": "healthy",
+  "pet": {
+    "kind": "checked",
+    "health": 100,
+    "stats": {
+      "tests": 100,
+      "deps": 100,
+      "lint": 100,
+      "todos": 100,
+      "recency": 100,
+      "a11y": 100
+    },
+    "mood": "happy",
+    "stage": "spore",
+    "xp": 0,
+    "issues": {
+      "tests": 0,
+      "deps": 0,
+      "lint": 0,
+      "todos": 0,
+      "a11y": 0
+    },
+    "isGhoul": false,
+    "symptoms": [],
+    "unknownSignals": {},
+    "at": "2026-11-29T19:40:38-05:00"
+  },
+  "signals": {
+    "tests": {
+      "status": "ok",
+      "value": {
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "deps": {
+      "status": "ok",
+      "value": {
+        "outdated": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      }
+    },
+    "lint": {
+      "status": "ok",
+      "value": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "todos": {
+      "status": "ok",
+      "value": {
+        "count": 0
+      }
+    },
+    "recency": {
+      "status": "ok",
+      "value": {
+        "daysSinceLastCommit": 0
+      }
+    },
+    "a11y": {
+      "status": "ok",
+      "value": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      }
+    }
+  },
+  "commit": {
+    "sha": "3a104b67eb8eb119d329ff5c96a12be983c5ef0a",
+    "url": "https://github.com/mairakhawaja/repo-ghoul-demo/commit/3a104b67eb8eb119d329ff5c96a12be983c5ef0a",
+    "date": "2026-11-29T19:40:38-05:00",
+    "message": "healthy: tested shop with current packages, clean lint and alt text on every image"
+  },
+  "scannedAt": "2026-11-30T03:30:15.086Z",
+  "tools": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "repoghoul": "0.1.0"
+  }
+}

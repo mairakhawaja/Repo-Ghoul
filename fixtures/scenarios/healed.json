@@ -1,0 +1,87 @@
+{
+  "scenario": "healed",
+  "pet": {
+    "kind": "checked",
+    "health": 99,
+    "stats": {
+      "tests": 100,
+      "deps": 100,
+      "lint": 100,
+      "todos": 88,
+      "recency": 100,
+      "a11y": 100
+    },
+    "mood": "revived",
+    "stage": "cap",
+    "xp": 74,
+    "issues": {
+      "tests": 0,
+      "deps": 0,
+      "lint": 0,
+      "todos": 3,
+      "a11y": 0
+    },
+    "isGhoul": false,
+    "symptoms": [],
+    "unknownSignals": {},
+    "at": "2026-11-29T22:14:17-05:00"
+  },
+  "signals": {
+    "tests": {
+      "status": "ok",
+      "value": {
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "deps": {
+      "status": "ok",
+      "value": {
+        "outdated": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      }
+    },
+    "lint": {
+      "status": "ok",
+      "value": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "todos": {
+      "status": "ok",
+      "value": {
+        "count": 3
+      }
+    },
+    "recency": {
+      "status": "ok",
+      "value": {
+        "daysSinceLastCommit": 0
+      }
+    },
+    "a11y": {
+      "status": "ok",
+      "value": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      }
+    }
+  },
+  "commit": {
+    "sha": "c0e224bbdca5a6cce1c43bbf6494330b8e1237bd",
+    "url": "https://github.com/mairakhawaja/repo-ghoul-demo/commit/c0e224bbdca5a6cce1c43bbf6494330b8e1237bd",
+    "date": "2026-11-29T22:14:17-05:00",
+    "message": "healed: fix toCents, update packages, delete dead code, restore alt text (3 TODOs remain)"
+  },
+  "scannedAt": "2026-11-30T03:30:32.695Z",
+  "tools": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "repoghoul": "0.1.0"
+  }
+}

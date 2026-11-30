@@ -49,7 +49,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Small shop site with real tests, one gallery of 6 images, a pinned old vulnerable package (verify it shows in `npm audit`).
   - Add a README note: "This repo is intentionally unhealthy at some commits. It exists to demo Repo Ghoul."
   - Commits: healthy, broken (all tests fail, 10 outdated incl. 2 high-severity vulnerable, 20+ lint errors, 25+ TODOs, 6 images without alt), healed. Record SHAs in `fixtures/scenarios.config.json`.
-- [ ] 18. Scenario build script [R5.5, R5.6, R5.9]
+- [x] 18. Scenario build script [R5.5, R5.6, R5.9]
   - `scripts/build-scenarios.ts` per design. Writes the three JSON files with commit URL, dates and tool versions. Test for bounds: healthy >= 75, broken <= 20, healed >= 60.
   - Done when: broken is a ghoul and healed is `revived`.
 - [ ] 19. Hook check

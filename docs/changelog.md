@@ -23,3 +23,4 @@
 - Task 15: scanner orchestrator `scan(cwd)`: config first (error stops the scan), six collectors in parallel with timeouts, failures become `unknown`, timings logged.
 - Task 17: pushed github.com/mairakhawaja/repo-ghoul-demo with three commits (healthy, broken, healed); SHAs in fixtures/scenarios.config.json.
 - Task 16: `repoghoul scan` and `status` CLI (`--json`, `--no-scan`), state in `.repoghoul/state.json`, plain-text output with words for every state; exit 0 for a sick pet, 1 for setup failures, 2 for bad arguments.
+- Task 18: `scripts/build-scenarios.ts` (`npm run scenarios`) clones the demo repo, scans the three pinned commits in order and writes `fixtures/scenarios/{healthy,broken,healed}.json` (health 100, 16 ghoul, 99 revived). Test checks the bounds, the revived and ghoul moods, commit URLs and the config.
