@@ -55,4 +55,15 @@ describe('collectImageAlt', () => {
     repo = makeEmptyDir();
     expect((await collectImageAlt(repo.dir)).status).toBe('unknown');
   });
+
+  it('skips ignored files, and is unknown when everything is ignored', async () => {
+    repo = makeRepo({
+      'index.html': '<img src="a.png">',
+      'examples/bad.html': '<img src="b.png">',
+    });
+    const r = await collectImageAlt(repo.dir, { ignore: ['examples/**'] });
+    expect(r).toEqual({ status: 'ok', value: { critical: 1, serious: 0, moderate: 0, minor: 0 } });
+    const none = await collectImageAlt(repo.dir, { ignore: ['**/*.html'] });
+    expect(none.status).toBe('unknown');
+  });
 });

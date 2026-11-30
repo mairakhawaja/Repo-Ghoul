@@ -18,3 +18,4 @@
 - Task 12: basic image check (images without alt in HTML/JSX/TSX) as the MVP accessibility signal.
 - Task 13: lint (ESLint JSON) and dependency (npm outdated + audit) collectors with injectable runner.
 - Task 10: Vercel deploy live (API route verified logged out, Node 24.22.3 on Vercel).
+- Task 13b: optional `repoghoul.config.json` ignore list (globs, default empty) honoured by the TODO and image-alt collectors; documented in README.

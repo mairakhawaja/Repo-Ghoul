@@ -36,9 +36,12 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Static scan of `.html`, `.jsx`, `.tsx` from `git ls-files` for `<img` without `alt` (`alt=""` is fine; handle multi-line tags and `{...props}` spreads by counting only tags with no `alt` attribute and no spread). Tests for each case.
 - [x] 13. Collectors: lint and deps [R1.1, R1.2, R1.3]
   - `eslint -f json`; `npm outdated --json` and `npm audit --json` (exit code 1 is normal). Missing tool becomes `unknown` with a reason.
+- [x] 13b. Ignore list in config [R1.5]
+  - `repoghoul.config.json` with `ignore` globs, `loadConfig`, honoured by the TODO and image-alt collectors via `listTrackedFiles`. Repo Ghoul's own config ignores only `todos.test.ts`. README documents it.
 - [ ] 14. Collector: tests [R1.1, R1.2]
   - Run `npm test` with JSON reporter for Vitest/Jest; no script gives 0/0. Timeout 120s.
-- [ ] 15. Scanner orchestrator [R1.2, R1.4]
+- [ ] 15. Scanner orchestrator [R1.2, R1.4, R1.5]
+  - Load `repoghoul.config.json` first; a config error stops the scan with a clear message.
   - Run collectors in parallel with timeouts; a failure becomes `unknown`; log timings.
 - [ ] 16. CLI `scan` and `status` [R3]
   - `parseArgs`, `--json`, `--no-scan`, state file, plain-text output with words for every state, exit codes. Tests spawn the CLI.

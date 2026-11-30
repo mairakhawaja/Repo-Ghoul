@@ -1,5 +1,5 @@
 import type { SignalResult } from '@repo-ghoul/core';
-import { listTrackedFiles, readTextFile } from '../files.js';
+import { listTrackedFiles, readTextFile, type CollectorOptions } from '../files.js';
 
 export type A11yValue = { critical: number; serious: number; moderate: number; minor: number };
 
@@ -69,8 +69,11 @@ export function countImagesWithoutAlt(source: string): number {
 }
 
 /** MVP accessibility signal: images without alt text in HTML/JSX/TSX. Replaced by axe in spec 03. */
-export async function collectImageAlt(cwd: string): Promise<SignalResult<A11yValue>> {
-  const files = await listTrackedFiles(cwd);
+export async function collectImageAlt(
+  cwd: string,
+  opts: CollectorOptions = {},
+): Promise<SignalResult<A11yValue>> {
+  const files = await listTrackedFiles(cwd, opts.ignore);
   if (files === null) return { status: 'unknown', reason: 'not a git repository' };
   const webFiles = files.filter((f) => WEB_FILE.test(f));
   if (webFiles.length === 0)

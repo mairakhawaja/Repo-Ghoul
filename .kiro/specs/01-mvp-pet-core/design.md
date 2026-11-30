@@ -72,6 +72,8 @@ One collector per signal, each `(cwd) => Promise<SignalResult<...>>`, run in par
 | recency | `git log -1 --format=%cI`; days = floor((now - commit)/86400000). |
 | a11y | MVP thin check: static scan of `.html`, `.jsx`, `.tsx` from `git ls-files` for `<img` tags with no `alt` attribute; each is one `critical`. No such files: `unknown: no web files`. Replaced by axe in spec 03. |
 
+`repoghoul.config.json` (project root, optional) holds `{ "ignore": [globs] }`. `loadConfig(cwd)` validates it by hand (no schema library) and the orchestrator passes `ignore` to the file-based collectors (`todos`, `a11y` image check) through `listTrackedFiles`, which filters with `picomatch`. Patterns are relative to the project root and the default is empty. Invalid config is a reported error, not a silent default.
+
 The scanner stays offline except for what `npm outdated` and `npm audit` do (R1.3).
 
 ## CLI (`packages/cli`)

@@ -1,0 +1,3 @@
+{
+  "ignore": ["packages/scanner/src/collectors/todos.test.ts"]
+}

@@ -12,6 +12,10 @@
     }
   },
   "dependencies": {
-    "@repo-ghoul/core": "*"
+    "@repo-ghoul/core": "*",
+    "picomatch": "^4.0.7"
+  },
+  "devDependencies": {
+    "@types/picomatch": "^4.0.3"
   }
 }

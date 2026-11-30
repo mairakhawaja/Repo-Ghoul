@@ -14,7 +14,8 @@ Acceptance criteria:
 1. WHEN `repoghoul scan` runs in a JS/TS project, THE scanner SHALL collect: test result, outdated and vulnerable dependencies, lint errors and warnings, TODO/FIXME/HACK count, days since last commit, and the number of `<img>` tags without an `alt` attribute in HTML/JSX/TSX files.
 2. WHEN a collector fails or its tool is missing, THE scanner SHALL mark that signal `unknown` with a reason and SHALL still return the other signals.
 3. THE scanner SHALL NOT make network calls except to the npm registry through `npm outdated` and `npm audit`.
-4. THE scanner SHALL finish within 60 seconds on a project of 500 files, excluding the project's own test run time.
+4. WHEN `repoghoul.config.json` lists glob patterns under `ignore`, THE file-based collectors (TODOs, image alt check) SHALL skip matching files. THE default SHALL be an empty list, and an invalid config SHALL produce a clear error naming the file.
+5. THE scanner SHALL finish within 60 seconds on a project of 500 files, excluding the project's own test run time.
 
 ### R2. Compute pet state
 **User story:** As a developer, I want the pet's state to follow clear rules, so I can trust and predict it.
