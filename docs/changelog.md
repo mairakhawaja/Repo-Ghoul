@@ -21,3 +21,4 @@
 - Task 13b: optional `repoghoul.config.json` ignore list (globs, default empty) honoured by the TODO and image-alt collectors; documented in README.
 - Task 14: tests collector (`npm test` with Vitest/Jest JSON report, 120s timeout; no script gives 0/0).
 - Task 15: scanner orchestrator `scan(cwd)`: config first (error stops the scan), six collectors in parallel with timeouts, failures become `unknown`, timings logged.
+- Task 17: pushed github.com/mairakhawaja/repo-ghoul-demo with three commits (healthy, broken, healed); SHAs in fixtures/scenarios.config.json.

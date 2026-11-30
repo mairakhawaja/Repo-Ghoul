@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/mairakhawaja/repo-ghoul-demo",
+  "scenarios": [
+    {
+      "name": "healthy",
+      "sha": "3a104b67eb8eb119d329ff5c96a12be983c5ef0a",
+      "message": "healthy: tested shop with current packages, clean lint and alt text on every image"
+    },
+    {
+      "name": "broken",
+      "sha": "5b63ee9f85ff65e8e7d52f58b97db64f73607053",
+      "message": "broken: toCents regression fails every test, stale and vulnerable packages, lint errors, TODO pile-up, gallery images lose alt text"
+    },
+    {
+      "name": "healed",
+      "sha": "c0e224bbdca5a6cce1c43bbf6494330b8e1237bd",
+      "message": "healed: fix toCents, update packages, delete dead code, restore alt text (3 TODOs remain)"
+    }
+  ]
+}

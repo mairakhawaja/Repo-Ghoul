@@ -39,14 +39,14 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
 - [x] 13b. Ignore list in config [R1.4]
   - `repoghoul.config.json` with `ignore` globs, `loadConfig`, honoured by the TODO and image-alt collectors via `listTrackedFiles`. Repo Ghoul's own config ignores only `todos.test.ts`. README documents it.
 - [x] 14. Collector: tests [R1.1, R1.2]
-  - Run `npm test` with JSON reporter for Vitest/Jest; no script gives 0/0. Timeout 120s.
+  - Run the project's `npm test` with `--reporter=json --outputFile=<temp file outside the repo>` for Vitest (newer Vitest writes the JSON to a file, not stdout) and the equivalent for Jest; no script gives 0/0. Timeout 120s.
 - [x] 15. Scanner orchestrator [R1.2, R1.4, R1.5]
   - Load `repoghoul.config.json` first; a config error stops the scan with a clear message.
   - Run collectors in parallel with timeouts; a failure becomes `unknown`; log timings.
 - [ ] 16. CLI `scan` and `status` [R3]
   - `parseArgs`, `--json`, `--no-scan`, state file, plain-text output with words for every state, exit codes. Tests spawn the CLI.
-- [ ] 17. Demo repo `repo-ghoul-demo` [R5.5]
-  - Small Vite site with real tests, one gallery of 6 images, a pinned old vulnerable package (verify it shows in `npm audit`).
+- [x] 17. Demo repo `repo-ghoul-demo` [R5.5]
+  - Small shop site with real tests, one gallery of 6 images, a pinned old vulnerable package (verify it shows in `npm audit`).
   - Add a README note: "This repo is intentionally unhealthy at some commits. It exists to demo Repo Ghoul."
   - Commits: healthy, broken (all tests fail, 10 outdated incl. 2 high-severity vulnerable, 20+ lint errors, 25+ TODOs, 6 images without alt), healed. Record SHAs in `fixtures/scenarios.config.json`.
 - [ ] 18. Scenario build script [R5.5, R5.6, R5.9]
