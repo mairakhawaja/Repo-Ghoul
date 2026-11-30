@@ -29,3 +29,4 @@
 - Task 21: design tokens (colours, spacing, tap size, focus ring) and a mobile-first layout (one column from 360px, two from 640px) in `apps/web/src/styles.css`; a test checks every text/background pair for 4.5:1.
 - Task 22: Mulch pixel sprites (24x24 grids for happy, hungry, sick, ghoul, revived), SVG `Sprite` component with a text alternative per mood, CSS `steps()` animations that stop under reduced motion.
 - Task 23: pet display components (`PetStage`, `HealthBar`, `StatList`), Mulch's voice line from the worst symptom, a live region for mood changes. Stat labels now live in `@repo-ghoul/core` (`STAT_LABELS`) and the CLI uses them.
+- Task 24: `SymptomList` (worst first, severity as a word, next step) and `UncheckedPanel` ("I couldn't check this project" with a reason per signal, no health).

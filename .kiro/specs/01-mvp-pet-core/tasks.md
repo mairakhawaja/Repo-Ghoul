@@ -64,7 +64,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - 24x24 grids for happy, hungry, sick, ghoul, revived; SVG rendering; `steps()` animation; reduced motion fallback; text alternatives.
 - [x] 23. Pet display [R4.1, R4.5]
   - `PetStage`, `HealthBar`, `StatList`, live region for mood changes, line in Mulch's voice.
-- [ ] 24. Symptoms and unchecked panel [R4.2, R2.9]
+- [x] 24. Symptoms and unchecked panel [R4.2, R2.9]
   - Sorted worst first, plain language, next step.
 - [ ] 25. Demo controls and provenance [R5.1-5.4, R5.6, R5.7]
   - Break it, Heal it, Reset as buttons with `aria-pressed`; commit link; demo-mode note; error and retry state.

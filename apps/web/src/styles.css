@@ -253,3 +253,24 @@ code {
 .stat-value {
   color: var(--color-muted);
 }
+
+/* Symptoms */
+.symptoms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.symptoms li {
+  overflow-wrap: anywhere;
+}
+
+.symptoms p {
+  margin: 0;
+}
+
+.next-step {
+  color: var(--color-muted);
+}
