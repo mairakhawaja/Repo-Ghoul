@@ -1,7 +1,23 @@
+/* Design tokens. Every text/background pair is checked for 4.5:1 in contrast.test.ts. */
 :root {
-  --night: #1e2a38;
-  --bone: #f4efe6;
-  --mint: #7be0ad;
+  --color-night: #1e2a38;
+  --color-raised: #243241;
+  --color-bone: #f4efe6;
+  --color-muted: #b8c4d2;
+  --color-mint: #7be0ad;
+  --color-coral: #ff6b6b;
+  --color-ghoul: #b6ff4d;
+  --color-focus: #ffd166;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --radius: 0.5rem;
+  --tap: 2.75rem; /* 44px minimum touch target */
+  --font-body: system-ui, sans-serif;
+  --font-pixel: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 
@@ -12,20 +28,102 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--night);
-  color: var(--bone);
-  font:
-    1rem/1.5 system-ui,
-    sans-serif;
+  background: var(--color-night);
+  color: var(--color-bone);
+  font: 1rem/1.5 var(--font-body);
 }
 
-main {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-2);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 h1 {
-  color: var(--mint);
+  color: var(--color-mint);
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--color-mint);
   overflow-wrap: anywhere;
+}
+
+code {
+  font-family: var(--font-pixel);
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Base layout: one column from 360px, two columns from 640px. Children may shrink. */
+.page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+@media (min-width: 40rem) {
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: var(--color-raised);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-mint);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-mint);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn[aria-pressed='true'] {
+  background: var(--color-mint);
+  color: var(--color-night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

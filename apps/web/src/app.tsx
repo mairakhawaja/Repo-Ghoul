@@ -12,7 +12,7 @@ export function App() {
   }, []);
 
   return (
-    <main>
+    <main className="page">
       <h1>Hello, Mulch</h1>
       <p>Repo Ghoul is waking up. The pet is coming soon.</p>
       <p role="status">
