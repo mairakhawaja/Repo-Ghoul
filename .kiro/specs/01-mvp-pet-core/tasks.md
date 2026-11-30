@@ -27,7 +27,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - No manual docs work. Confirm `docs-on-task-complete` updated `project-status.md`, `changelog.md` and the journal after tasks 1-8, and that `test-related-on-save` fired on a save. If a hook did not fire, note it in the journal and fix the hook.
 
 ## Mon Nov 30: deploy early, scanner, CLI, demo repo, scenarios
-- [ ] 10. Deploy "hello, Mulch" first [R6.1]
+- [x] 10. Deploy "hello, Mulch" first [R6.1]
   - Minimal Vite + React page and `api/hello.ts` returning `{ ok: true }`. Create the Vercel project from the GitHub repo with Node 24. Confirm the public URL and the API route work logged out.
   - Done when: URL loads in a private window. Record any deploy issues in the journal.
 - [x] 11. Collectors: recency and todos [R1.1, R1.2]
