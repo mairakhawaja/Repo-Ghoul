@@ -5,3 +5,4 @@ export * from './collectors/lint.js';
 export * from './collectors/deps.js';
 export * from './config.js';
 export type { CollectorOptions } from './files.js';
+export * from './collectors/tests.js';
