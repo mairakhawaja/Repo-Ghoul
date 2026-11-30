@@ -8,3 +8,5 @@ coverage/
 *.tsbuildinfo
 # Pet state of the scanned project (never ignore .kiro/)
 .repoghoul/
+test-results/
+playwright-report/

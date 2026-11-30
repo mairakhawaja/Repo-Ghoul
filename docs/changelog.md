@@ -32,3 +32,4 @@
 - Task 24: `SymptomList` (worst first, severity as a word, next step) and `UncheckedPanel` ("I couldn't check this project" with a reason per signal, no health).
 - Task 25: the page now loads scenarios from `/api/pet`: Break it, Heal it and Reset buttons (`aria-pressed`, Reset always enabled), demo-mode note with a link to the scanned commit, error banner with retry that keeps the last good scenario.
 - Task 26: "Fix with the Vet" panel: copyable prompt built from the symptoms (worst first, with the commit), shown as selectable plain text with a Copy button and a manual-copy message if the clipboard refuses.
+- Task 27: Playwright tests (`npm run e2e`, local only): Break to ghoul, Heal to revived, Reset from each scenario, axe on all three scenarios, and a 360px check (no horizontal overflow, 44px targets). `vite` and `vite preview` now serve `/api/pet` locally.

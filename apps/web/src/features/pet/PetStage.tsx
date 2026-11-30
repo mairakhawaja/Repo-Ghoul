@@ -14,7 +14,8 @@ export function PetStage({ pet }: { pet: CheckedPet }) {
       <Sprite mood={pet.mood} />
       <p className="pet-mood">
         Mood: <strong>{pet.mood}</strong>
-        {pet.isGhoul ? ' (ghoul)' : ''} · Stage: {stageLabel(pet)} · {pet.xp} XP
+        {pet.isGhoul && pet.mood !== 'ghoul' ? ' (ghoul)' : ''} · Stage: {stageLabel(pet)} ·{' '}
+        {pet.xp} XP
       </p>
       <HealthBar health={pet.health} />
       <p className="pet-line">{mulchLine(pet)}</p>

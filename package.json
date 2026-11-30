@@ -18,9 +18,12 @@
     "typecheck": "tsc -b --noEmit false --pretty",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "scenarios": "node scripts/build-scenarios.ts"
+    "scenarios": "node scripts/build-scenarios.ts",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
     "fast-check": "^4.11.0",

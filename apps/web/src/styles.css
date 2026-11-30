@@ -197,6 +197,7 @@ code {
 }
 
 .pet-stage {
+  align-self: start;
   display: grid;
   gap: var(--space-3);
   justify-items: center;
@@ -313,4 +314,12 @@ code {
   overflow-wrap: anywhere;
   max-height: 20rem;
   overflow: auto;
+}
+
+/* Links that are controls get a 44px touch target even inside a sentence. */
+.tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
 }

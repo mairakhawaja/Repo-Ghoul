@@ -70,7 +70,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Break it, Heal it, Reset as buttons with `aria-pressed`; commit link; demo-mode note; error and retry state.
 - [x] 26. Vet panel [R4.6]
   - Copyable prompt built from symptoms. (The Vet agent itself is spec 02.)
-- [ ] 27. Playwright tests [R4.7, R4.8, R5]
+- [x] 27. Playwright tests [R4.7, R4.8, R5]
   - Limited to: Break → ghoul, Heal → revived, Reset, axe on all three scenarios, and 360px (no horizontal overflow, 44px targets). No other end-to-end tests.
 - [ ] 28. Deploy and verify [R6]
   - Production deploy, check logged out in a private window and at 360px, check `.kiro/` visible on GitHub.
