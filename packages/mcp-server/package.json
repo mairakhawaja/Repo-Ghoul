@@ -1,0 +1,16 @@
+{
+  "name": "@repo-ghoul/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "repoghoul-mcp": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@repo-ghoul/core": "*",
+    "zod": "^4.6.7"
+  }
+}

@@ -23,7 +23,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Symptom text from a lookup table in `symptom-text.ts`.
 - [x] 8. Property tests with fast-check [R2.2, R2.3, R2.4]
   - Health and stats always integers 0-100; improving one signal never lowers health; same inputs give identical output; ghoul only exits at 60+; all-unknown always `unchecked`.
-- [ ] 9. Hook check
+- [x] 9. Hook check
   - No manual docs work. Confirm `docs-on-task-complete` updated `project-status.md`, `changelog.md` and the journal after tasks 1-8, and that `test-related-on-save` fired on a save. If a hook did not fire, note it in the journal and fix the hook.
 
 ## Mon Nov 30: deploy early, scanner, CLI, demo repo, scenarios

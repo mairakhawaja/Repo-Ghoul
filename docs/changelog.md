@@ -35,3 +35,4 @@
 - Task 27: Playwright tests (`npm run e2e`, local only): Break to ghoul, Heal to revived, Reset from each scenario, axe on all three scenarios, and a 360px check (no horizontal overflow, 44px targets). `vite` and `vite preview` now serve `/api/pet` locally.
 - Task 29: `docs/architecture.md` (diagram, package map, data flow).
 - Task 28: MVP deployed. Live `/api/pet` serves all three scenarios (400 for others, 5-minute cache); page checked in fresh browser contexts at 1000px and 360px: Break it to ghoul, Heal it to revived, Reset to happy, zero critical or serious axe issues, no horizontal overflow. `.kiro/` is visible on GitHub.
+- Spec 02 approved. Task 1: `packages/mcp-server` package with the read-only state reader (`REPOGHOUL_ROOT`, validation, clear results for missing or bad files).

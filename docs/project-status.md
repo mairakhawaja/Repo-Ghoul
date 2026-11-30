@@ -1,13 +1,13 @@
 # Project status
 
-Last updated: 2026-11-29 (tasks 1-29 done, MVP live)
+Last updated: 2026-11-30 (spec 01 done, MVP live; spec 02 task 1 done)
 
 ## Snapshot
 - Hackathon: Kiroween 2026, category Resurrection. Deadline Fri 2026-12-04, 2:00 pm PT. Target submit: Dec 4 by 10:00 am PT (Dec 3 evening if possible).
 - Live URL: https://repo-ghoul-web.vercel.app/ (API `/api/hello` verified logged out)
 - Pet: **Mulch**, the Spore Sprite (pixel SVG, spooky-cute).
 - Capacity: about 5 h/day. Build days left: Nov 29, Nov 30, Dec 1, Dec 2 (about 20 h). Dec 3 is video and write-up.
-- Phase: tasks 1-29 done (task 9 open: hooks never fired); scenarios generated from the real demo commits (healthy 100, broken 16 ghoul, healed 99 revived). Next: spec 02 (Vet agent, MCP server, hooks); first reopen Repo-Ghoul as the workspace and retest hooks. Hook check (task 9) still open.
+- Phase: spec 01 complete (task 9 closed: `test-related-on-save` fired in the new workspace); spec 02 requirements, design and tasks approved; spec 02 task 1 done (`packages/mcp-server` scaffold and state reader). Next: spec 02 task 2 (tool handlers). Decisions: no `feed` tool; `--line` and `--quick` approved; demo fixes on a local branch of `repo-ghoul-demo`, not pushed.
 
 ## Decisions and defaults (assumptions to veto)
 | Topic | Decision |
