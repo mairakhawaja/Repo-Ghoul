@@ -22,3 +22,4 @@
 - Task 14: tests collector (`npm test` with Vitest/Jest JSON report, 120s timeout; no script gives 0/0).
 - Task 15: scanner orchestrator `scan(cwd)`: config first (error stops the scan), six collectors in parallel with timeouts, failures become `unknown`, timings logged.
 - Task 17: pushed github.com/mairakhawaja/repo-ghoul-demo with three commits (healthy, broken, healed); SHAs in fixtures/scenarios.config.json.
+- Task 16: `repoghoul scan` and `status` CLI (`--json`, `--no-scan`), state in `.repoghoul/state.json`, plain-text output with words for every state; exit 0 for a sick pet, 1 for setup failures, 2 for bad arguments.

@@ -43,7 +43,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
 - [x] 15. Scanner orchestrator [R1.2, R1.4, R1.5]
   - Load `repoghoul.config.json` first; a config error stops the scan with a clear message.
   - Run collectors in parallel with timeouts; a failure becomes `unknown`; log timings.
-- [ ] 16. CLI `scan` and `status` [R3]
+- [x] 16. CLI `scan` and `status` [R3]
   - `parseArgs`, `--json`, `--no-scan`, state file, plain-text output with words for every state, exit codes. Tests spawn the CLI.
 - [x] 17. Demo repo `repo-ghoul-demo` [R5.5]
   - Small shop site with real tests, one gallery of 6 images, a pinned old vulnerable package (verify it shows in `npm audit`).
