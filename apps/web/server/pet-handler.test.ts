@@ -1,10 +1,13 @@
-import { SCENARIO_NAMES, type ScenarioFile } from '@repo-ghoul/core';
+import { SCENARIO_NAMES as CORE_NAMES, type ScenarioFile } from '@repo-ghoul/core';
 import { describe, expect, it } from 'vitest';
-import { getPet } from './pet-handler.js';
+import { getPet, SCENARIO_NAMES } from './pet-handler.js';
 
 const call = (query: string) => getPet(new Request(`https://example.test/api/pet${query}`));
 
 describe('GET /api/pet', () => {
+  it('uses the same scenario names as core', () => {
+    expect([...SCENARIO_NAMES]).toEqual([...CORE_NAMES]);
+  });
   it.each(SCENARIO_NAMES)('returns the %s scenario with a cache header', async (name) => {
     const res = call(`?scenario=${name}`);
     expect(res.status).toBe(200);
