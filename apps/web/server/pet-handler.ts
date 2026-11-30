@@ -1,8 +1,8 @@
 import type { ScenarioFile, ScenarioName } from '@repo-ghoul/core';
 import { z } from 'zod';
-import broken from '../../../fixtures/scenarios/broken.json';
-import healed from '../../../fixtures/scenarios/healed.json';
-import healthy from '../../../fixtures/scenarios/healthy.json';
+import broken from '../../../fixtures/scenarios/broken.json' with { type: 'json' };
+import healed from '../../../fixtures/scenarios/healed.json' with { type: 'json' };
+import healthy from '../../../fixtures/scenarios/healthy.json' with { type: 'json' };
 
 const SCENARIOS = { healthy, broken, healed } as unknown as Record<ScenarioName, ScenarioFile>;
 // Declared here, not imported from core: the deployed function must not depend on the workspace
