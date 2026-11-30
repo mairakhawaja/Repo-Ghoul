@@ -1,13 +1,13 @@
 # Project status
 
-Last updated: 2026-11-30 (spec 01 done, MVP live; spec 02 tasks 1-5 done)
+Last updated: 2026-11-30 (spec 01 done, MVP live; spec 02 tasks 1-6 done)
 
 ## Snapshot
 - Hackathon: Kiroween 2026, category Resurrection. Deadline Fri 2026-12-04, 2:00 pm PT. Target submit: Dec 4 by 10:00 am PT (Dec 3 evening if possible).
 - Live URL: https://repo-ghoul-web.vercel.app/ (API `/api/hello` verified logged out)
 - Pet: **Mulch**, the Spore Sprite (pixel SVG, spooky-cute).
 - Capacity: about 5 h/day. Build days left: Nov 29, Nov 30, Dec 1, Dec 2 (about 20 h). Dec 3 is video and write-up.
-- Phase: spec 01 complete (task 9 closed: `test-related-on-save` fired in the new workspace); spec 02 requirements, design and tasks approved; spec 02 tasks 1-5 done (task 5: `repo-ghoul-demo` on local branch `vet-demo-broken` at the broken commit, scan gives 16, ghoul; task 4: MCP server registered in `.kiro/settings/mcp.json` by hand, verified from the shell only; `packages/mcp-server` scaffold, state reader, `getPetStatus`/`listSymptoms` handlers, stdio server with spawned test). Next: spec 02 task 6. Decisions: no `feed` tool; `--line` and `--quick` approved; demo fixes on a local branch of `repo-ghoul-demo`, not pushed.
+- Phase: spec 01 complete (task 9 closed: `test-related-on-save` fired in the new workspace); spec 02 requirements, design and tasks approved; spec 02 tasks 1-6 done (task 6: Vet agent `.kiro/agents/vet.json` and `vet-prompt.md` written, JSON validated, not yet run; task 5: `repo-ghoul-demo` on local branch `vet-demo-broken` at the broken commit, scan gives 16, ghoul; task 4: MCP server registered in `.kiro/settings/mcp.json` by hand, verified from the shell only; `packages/mcp-server` scaffold, state reader, `getPetStatus`/`listSymptoms` handlers, stdio server with spawned test). Next: spec 02 task 7. Decisions: no `feed` tool; `--line` and `--quick` approved; demo fixes on a local branch of `repo-ghoul-demo`, not pushed.
 
 ## Decisions and defaults (assumptions to veto)
 | Topic | Decision |

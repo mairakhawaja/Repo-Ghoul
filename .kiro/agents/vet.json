@@ -1,0 +1,21 @@
+{
+  "name": "vet",
+  "description": "Repo Ghoul's vet. Reads the pet's symptoms, fixes the worst one in the real source code, reruns tests and the scan, and reports health before and after.",
+  "prompt": "file://./vet-prompt.md",
+  "tools": [
+    "@repo-ghoul/get_pet_status",
+    "@repo-ghoul/list_symptoms",
+    "read",
+    "write",
+    "shell"
+  ],
+  "includeMcpJson": true,
+  "permissions": {
+    "rules": [
+      { "capability": "mcp", "match": ["repo-ghoul/get_pet_status", "repo-ghoul/list_symptoms"], "effect": "allow" },
+      { "capability": "shell", "match": ["npm *", "repoghoul *", "node *packages/cli/dist/bin.js *", "git diff*"], "effect": "allow" },
+      { "capability": "shell", "match": ["git commit*", "git push*", "git add*", "rm *", "sudo *"], "effect": "deny" }
+    ]
+  },
+  "welcomeMessage": "Vet here. I'll read the symptoms and fix the worst one."
+}
