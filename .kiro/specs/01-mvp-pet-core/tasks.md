@@ -52,7 +52,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
 - [x] 18. Scenario build script [R5.5, R5.6, R5.9]
   - `scripts/build-scenarios.ts` per design. Writes the three JSON files with commit URL, dates and tool versions. Test for bounds: healthy >= 75, broken <= 20, healed >= 60.
   - Done when: broken is a ghoul and healed is `revived`.
-- [ ] 19. Hook check
+- [x] 19. Hook check
   - Confirm the docs hook covered tasks 10-18. Add the end-of-day "what surprised me" line to the journal by hand only if the hook missed it.
 
 ## Tue Dec 1: API, web page, polish, deploy
