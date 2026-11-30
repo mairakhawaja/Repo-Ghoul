@@ -74,7 +74,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Limited to: Break → ghoul, Heal → revived, Reset, axe on all three scenarios, and 360px (no horizontal overflow, 44px targets). No other end-to-end tests.
 - [ ] 28. Deploy and verify [R6]
   - Production deploy, check logged out in a private window and at 360px, check `.kiro/` visible on GitHub.
-- [ ] 29. Hook check and architecture doc
+- [x] 29. Hook check and architecture doc
   - Confirm the docs hook covered tasks 20-28. Write `docs/architecture.md` (one page: diagram from design, package map, data flow). This is the only manual docs task.
 
 ## Cut order if time runs short

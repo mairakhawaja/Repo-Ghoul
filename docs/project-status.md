@@ -1,13 +1,13 @@
 # Project status
 
-Last updated: 2026-11-29 (task 27 done)
+Last updated: 2026-11-29 (task 29 done; 28 waiting for a push)
 
 ## Snapshot
 - Hackathon: Kiroween 2026, category Resurrection. Deadline Fri 2026-12-04, 2:00 pm PT. Target submit: Dec 4 by 10:00 am PT (Dec 3 evening if possible).
 - Live URL: https://repo-ghoul-web.vercel.app/ (API `/api/hello` verified logged out)
 - Pet: **Mulch**, the Spore Sprite (pixel SVG, spooky-cute).
 - Capacity: about 5 h/day. Build days left: Nov 29, Nov 30, Dec 1, Dec 2 (about 20 h). Dec 3 is video and write-up.
-- Phase: tasks 1-27 done; scenarios generated from the real demo commits (healthy 100, broken 16 ghoul, healed 99 revived). Next: 28 (deploy and verify), 29. Hook check (task 9) still open.
+- Phase: tasks 1-27 and 29 done; scenarios generated from the real demo commits (healthy 100, broken 16 ghoul, healed 99 revived). Next: 28 (deploy and verify) once the user pushes; hooks (task 9) still unverified. Hook check (task 9) still open.
 
 ## Decisions and defaults (assumptions to veto)
 | Topic | Decision |
@@ -41,7 +41,7 @@ Hooks (`.kiro/hooks/`): created: `docs-on-task-complete`, `test-related-on-save`
 
 Other: `.kiro/settings/mcp.json` (repo-ghoul server, browser MCP, docs MCP); `.kiro/agents/vet.json` plus its prompt; `LICENSE` (MIT); `.nvmrc`; `README.md`.
 
-Docs (`docs/`): `architecture.md`, `changelog.md`, `project-status.md` (this file), `kiro-journal.md`.
+Docs (`docs/`): `architecture.md` (written), `changelog.md`, `project-status.md` (this file), `kiro-journal.md`.
 
 ## Day-by-day plan
 | Day | Goal | Done when |
