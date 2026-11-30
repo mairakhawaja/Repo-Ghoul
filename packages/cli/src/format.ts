@@ -1,18 +1,10 @@
-import type { Mood, PetState, SignalName } from '@repo-ghoul/core';
+import { STAT_LABELS, type Mood, type PetState, type SignalName } from '@repo-ghoul/core';
 const FACES: Record<Mood, string> = {
   happy: '(^_^)',
   hungry: '(o_o)',
   sick: '(>_<)',
   ghoul: '(X_X)',
   revived: '(*^_^*)',
-};
-const STAT_NAMES: Record<SignalName, string> = {
-  tests: 'Heart (tests)',
-  deps: 'Diet (dependencies)',
-  lint: 'Hygiene (lint)',
-  todos: 'Weight (TODOs)',
-  recency: 'Energy (recent commits)',
-  a11y: 'Sight (accessibility)',
 };
 const ORDER: SignalName[] = ['tests', 'deps', 'lint', 'todos', 'recency', 'a11y'];
 const SEVERITY_WORD = { bad: 'BAD', warn: 'WARN', info: 'INFO' } as const;
@@ -22,7 +14,7 @@ export function formatPet(pet: PetState): string {
   const out: string[] = [];
   if (pet.kind === 'unchecked') {
     out.push('(?_?)  Mulch could not check this project.', '', 'Status: unchecked', 'Reasons:');
-    for (const name of ORDER) out.push(`  - ${STAT_NAMES[name]}: ${pet.reasons[name]}`);
+    for (const name of ORDER) out.push(`  - ${STAT_LABELS[name]}: ${pet.reasons[name]}`);
     return out.join('\n');
   }
   out.push(
@@ -36,12 +28,12 @@ export function formatPet(pet: PetState): string {
   );
   for (const name of ORDER) {
     const v = pet.stats[name];
-    out.push(`  ${STAT_NAMES[name]}: ${v === undefined ? 'not checked' : `${v}/100`}`);
+    out.push(`  ${STAT_LABELS[name]}: ${v === undefined ? 'not checked' : `${v}/100`}`);
   }
   const unknown = ORDER.filter((n) => pet.unknownSignals[n] !== undefined);
   if (unknown.length > 0) {
     out.push('', 'Not checked:');
-    for (const n of unknown) out.push(`  - ${STAT_NAMES[n]}: ${pet.unknownSignals[n]}`);
+    for (const n of unknown) out.push(`  - ${STAT_LABELS[n]}: ${pet.unknownSignals[n]}`);
   }
   out.push('', 'Symptoms:');
   if (pet.symptoms.length === 0) out.push('  none');

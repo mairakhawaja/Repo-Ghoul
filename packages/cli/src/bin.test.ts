@@ -26,7 +26,8 @@ beforeAll(() => {
   if (!existsSync(BIN)) throw new Error('CLI is not built. Run `npx tsc -b` first.');
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
-describe('repoghoul (spawned)', () => {
+// Each test runs a real scan in a child process; allow time when the whole suite runs in parallel.
+describe('repoghoul (spawned)', { timeout: 30_000 }, () => {
   it('status --json prints only JSON on stdout, logs on stderr, exits 0', () => {
     project();
     const r = cli('status', '--json');

@@ -183,3 +183,73 @@ code {
 .sprite--revived {
   animation: sprite-pop 0.8s steps(3, jump-none) 1;
 }
+
+/* Pet display */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pet-stage {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  text-align: center;
+}
+
+.pet-stage > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.pet-line {
+  font-size: 1.125rem;
+}
+
+.health {
+  width: 100%;
+}
+
+.health-label {
+  margin: 0 0 var(--space-1);
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  background: var(--color-night);
+  border: 2px solid var(--color-muted);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-mint);
+}
+
+.stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.stats li {
+  display: grid;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.stat-value {
+  color: var(--color-muted);
+}

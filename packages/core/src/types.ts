@@ -1,6 +1,16 @@
 export const SIGNAL_NAMES = ['tests', 'deps', 'lint', 'todos', 'recency', 'a11y'] as const;
 export type SignalName = (typeof SIGNAL_NAMES)[number];
 
+/** Pet stat name plus the signal behind it, as shown in the CLI and on the page. */
+export const STAT_LABELS: Record<SignalName, string> = {
+  tests: 'Heart (tests)',
+  deps: 'Diet (dependencies)',
+  lint: 'Hygiene (lint)',
+  todos: 'Weight (TODOs)',
+  recency: 'Energy (recent commits)',
+  a11y: 'Sight (accessibility)',
+};
+
 export type SignalResult<T> = { status: 'ok'; value: T } | { status: 'unknown'; reason: string };
 
 export interface Signals {

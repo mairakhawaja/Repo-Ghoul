@@ -62,7 +62,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - CSS variables with contrast checked at 4.5:1, mobile-first single column from 360px.
 - [x] 22. Mulch sprites [R4.1, R4.4]
   - 24x24 grids for happy, hungry, sick, ghoul, revived; SVG rendering; `steps()` animation; reduced motion fallback; text alternatives.
-- [ ] 23. Pet display [R4.1, R4.5]
+- [x] 23. Pet display [R4.1, R4.5]
   - `PetStage`, `HealthBar`, `StatList`, live region for mood changes, line in Mulch's voice.
 - [ ] 24. Symptoms and unchecked panel [R4.2, R2.9]
   - Sorted worst first, plain language, next step.
