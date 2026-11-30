@@ -7,7 +7,7 @@ Last updated: 2026-11-29 (task 16 done)
 - Live URL: https://repo-ghoul-web.vercel.app/ (API `/api/hello` verified logged out)
 - Pet: **Mulch**, the Spore Sprite (pixel SVG, spooky-cute).
 - Capacity: about 5 h/day. Build days left: Nov 29, Nov 30, Dec 1, Dec 2 (about 20 h). Dec 3 is video and write-up.
-- Phase: spec 01 build. Tasks 1-17 done.
+- Phase: tasks 1-17 done; live site verified. Next: 18 (scenario build script), 19, then web tasks 20-29. Hook check (task 9) still open.
 
 ## Decisions and defaults (assumptions to veto)
 | Topic | Decision |
