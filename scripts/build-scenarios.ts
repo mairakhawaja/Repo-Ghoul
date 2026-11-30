@@ -9,32 +9,21 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createLogger, evaluate, type PetState, type Signals } from '@repo-ghoul/core';
+import {
+  createLogger,
+  evaluate,
+  SCENARIO_NAMES,
+  type PetState,
+  type ScenarioFile,
+  type ScenarioName,
+} from '@repo-ghoul/core';
 import { scan } from '@repo-ghoul/scanner';
 
-export const SCENARIO_NAMES = ['healthy', 'broken', 'healed'] as const;
-export type ScenarioName = (typeof SCENARIO_NAMES)[number];
+export { SCENARIO_NAMES };
 
 export interface ScenarioConfig {
   repo: string;
   scenarios: { name: ScenarioName; sha: string; message?: string }[];
-}
-
-export interface CommitInfo {
-  sha: string;
-  url: string;
-  /** Commit date, ISO 8601. */
-  date: string;
-  message: string;
-}
-
-export interface ScenarioFile {
-  scenario: ScenarioName;
-  pet: PetState;
-  signals: Signals;
-  commit: CommitInfo;
-  scannedAt: string;
-  tools: { node: string; npm: string; repoghoul: string };
 }
 
 const SHA = /^[0-9a-f]{40}$/;

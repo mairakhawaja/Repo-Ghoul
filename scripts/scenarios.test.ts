@@ -2,13 +2,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import {
-  commitUrl,
-  parseScenarioConfig,
-  SCENARIO_NAMES,
-  type ScenarioFile,
-  type ScenarioName,
-} from './build-scenarios.js';
+import { SCENARIO_NAMES, type ScenarioFile, type ScenarioName } from '@repo-ghoul/core';
+import { commitUrl, parseScenarioConfig } from './build-scenarios.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = (name: ScenarioName): ScenarioFile =>

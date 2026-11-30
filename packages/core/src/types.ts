@@ -54,3 +54,25 @@ export interface CheckedPet {
 }
 
 export type PetState = UncheckedPet | CheckedPet;
+
+export const SCENARIO_NAMES = ['healthy', 'broken', 'healed'] as const;
+export type ScenarioName = (typeof SCENARIO_NAMES)[number];
+
+export interface CommitInfo {
+  sha: string;
+  url: string;
+  /** Commit date, ISO 8601. */
+  date: string;
+  message: string;
+}
+
+/** One saved demo scan of a real commit, as written by `scripts/build-scenarios.ts`. */
+export interface ScenarioFile {
+  scenario: ScenarioName;
+  pet: PetState;
+  signals: Signals;
+  commit: CommitInfo;
+  /** Wall-clock time of the scan, ISO 8601. */
+  scannedAt: string;
+  tools: { node: string; npm: string; repoghoul: string };
+}

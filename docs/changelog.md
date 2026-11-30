@@ -25,3 +25,4 @@
 - Task 16: `repoghoul scan` and `status` CLI (`--json`, `--no-scan`), state in `.repoghoul/state.json`, plain-text output with words for every state; exit 0 for a sick pet, 1 for setup failures, 2 for bad arguments.
 - Task 18: `scripts/build-scenarios.ts` (`npm run scenarios`) clones the demo repo, scans the three pinned commits in order and writes `fixtures/scenarios/{healthy,broken,healed}.json` (health 100, 16 ghoul, 99 revived). Test checks the bounds, the revived and ghoul moods, commit URLs and the config.
 - Task 19: hook check for tasks 10-18. Result: the docs hook covered none of them (all docs were written by hand); recorded in the journal. Task 9 stays open until the hooks fire.
+- Task 20: `GET /api/pet?scenario=healthy|broken|healed` (zod-validated, 400 with the allowed list otherwise, `Cache-Control: public, max-age=300`). Scenario types moved to `@repo-ghoul/core`; Vercel build now compiles core first.

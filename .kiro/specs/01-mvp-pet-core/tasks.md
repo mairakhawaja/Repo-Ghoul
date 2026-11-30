@@ -56,7 +56,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - Confirm the docs hook covered tasks 10-18. Add the end-of-day "what surprised me" line to the journal by hand only if the hook missed it.
 
 ## Tue Dec 1: API, web page, polish, deploy
-- [ ] 20. API endpoint [R5.8]
+- [x] 20. API endpoint [R5.8]
   - `GET /api/pet` with zod validation, 400 for unknown values, cache header. Tests.
 - [ ] 21. Design tokens and base layout [R4.8]
   - CSS variables with contrast checked at 4.5:1, mobile-first single column from 360px.
