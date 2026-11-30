@@ -20,3 +20,4 @@
 - Task 10: Vercel deploy live (API route verified logged out, Node 24.22.3 on Vercel).
 - Task 13b: optional `repoghoul.config.json` ignore list (globs, default empty) honoured by the TODO and image-alt collectors; documented in README.
 - Task 14: tests collector (`npm test` with Vitest/Jest JSON report, 120s timeout; no script gives 0/0).
+- Task 15: scanner orchestrator `scan(cwd)`: config first (error stops the scan), six collectors in parallel with timeouts, failures become `unknown`, timings logged.
