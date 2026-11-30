@@ -9,7 +9,7 @@ packages/
   core/           types + pet engine (pure) + property tests
   scanner/        signal collectors (tests, deps, lint, todos, recency, a11y)
   cli/            `repoghoul` command (status, scan)
-  mcp-server/     Repo Ghoul MCP server (get_pet_status, list_symptoms, feed)
+  mcp-server/     Repo Ghoul MCP server (get_pet_status, list_symptoms)
   badge/          SVG badge renderer
 apps/web/         Vite + React app and Vercel `api/` functions
 fixtures/         demo scenarios (healthy, broken, healed) as JSON + demo repo
