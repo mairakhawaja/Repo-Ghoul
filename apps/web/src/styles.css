@@ -127,3 +127,59 @@ code {
     transition: none !important;
   }
 }
+
+/* Sprite: sized in whole multiples of the 24px grid so pixels stay sharp. */
+.sprite {
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+@keyframes sprite-bounce {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4%);
+  }
+}
+
+@keyframes sprite-glow {
+  0% {
+    filter: drop-shadow(0 0 0 var(--color-ghoul));
+  }
+  50% {
+    filter: drop-shadow(0 0 0.5rem var(--color-ghoul));
+  }
+}
+
+@keyframes sprite-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.sprite--happy {
+  animation: sprite-bounce 0.8s steps(2, jump-none) infinite;
+}
+
+.sprite--hungry {
+  animation: sprite-bounce 2s steps(2, jump-none) infinite;
+}
+
+.sprite--sick {
+  animation: sprite-bounce 3s steps(2, jump-none) infinite;
+}
+
+.sprite--ghoul {
+  animation: sprite-glow 1.6s steps(2, jump-none) infinite;
+}
+
+.sprite--revived {
+  animation: sprite-pop 0.8s steps(3, jump-none) 1;
+}

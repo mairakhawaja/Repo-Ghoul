@@ -60,7 +60,7 @@ Order is build order. Each task ends with its tests passing. Requirement numbers
   - `GET /api/pet` with zod validation, 400 for unknown values, cache header. Tests.
 - [x] 21. Design tokens and base layout [R4.8]
   - CSS variables with contrast checked at 4.5:1, mobile-first single column from 360px.
-- [ ] 22. Mulch sprites [R4.1, R4.4]
+- [x] 22. Mulch sprites [R4.1, R4.4]
   - 24x24 grids for happy, hungry, sick, ghoul, revived; SVG rendering; `steps()` animation; reduced motion fallback; text alternatives.
 - [ ] 23. Pet display [R4.1, R4.5]
   - `PetStage`, `HealthBar`, `StatList`, live region for mood changes, line in Mulch's voice.

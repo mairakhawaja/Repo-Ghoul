@@ -27,3 +27,4 @@
 - Task 19: hook check for tasks 10-18. Result: the docs hook covered none of them (all docs were written by hand); recorded in the journal. Task 9 stays open until the hooks fire.
 - Task 20: `GET /api/pet?scenario=healthy|broken|healed` (zod-validated, 400 with the allowed list otherwise, `Cache-Control: public, max-age=300`). Scenario types moved to `@repo-ghoul/core`; Vercel build now compiles core first.
 - Task 21: design tokens (colours, spacing, tap size, focus ring) and a mobile-first layout (one column from 360px, two from 640px) in `apps/web/src/styles.css`; a test checks every text/background pair for 4.5:1.
+- Task 22: Mulch pixel sprites (24x24 grids for happy, hungry, sick, ghoul, revived), SVG `Sprite` component with a text alternative per mood, CSS `steps()` animations that stop under reduced motion.
