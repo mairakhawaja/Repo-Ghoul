@@ -38,3 +38,4 @@
 - Spec 02 approved. Task 1: `packages/mcp-server` package with the read-only state reader (`REPOGHOUL_ROOT`, validation, clear results for missing or bad files).
 - Spec 02 task 2: MCP tool handlers `getPetStatus` and `listSymptoms` in `packages/mcp-server/src/tools.ts` (pure functions over the state reader).
 - Task 3 (spec 02): MCP stdio server (`server.ts`, `bin.ts`) with `get_pet_status` and `list_symptoms`, JSON-line logs on stderr, spawned-process test with the SDK client.
+- Task 4 (spec 02): registered the `repo-ghoul` MCP server in `.kiro/settings/mcp.json` (stdio, `node packages/mcp-server/dist/bin.js`, `REPOGHOUL_ROOT=../repo-ghoul-demo`).

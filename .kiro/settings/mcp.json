@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "repo-ghoul": {
+      "command": "node",
+      "args": ["packages/mcp-server/dist/bin.js"],
+      "env": { "REPOGHOUL_ROOT": "../repo-ghoul-demo" },
+      "disabled": false
+    }
+  }
+}
