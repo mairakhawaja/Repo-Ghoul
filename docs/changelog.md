@@ -30,3 +30,4 @@
 - Task 22: Mulch pixel sprites (24x24 grids for happy, hungry, sick, ghoul, revived), SVG `Sprite` component with a text alternative per mood, CSS `steps()` animations that stop under reduced motion.
 - Task 23: pet display components (`PetStage`, `HealthBar`, `StatList`), Mulch's voice line from the worst symptom, a live region for mood changes. Stat labels now live in `@repo-ghoul/core` (`STAT_LABELS`) and the CLI uses them.
 - Task 24: `SymptomList` (worst first, severity as a word, next step) and `UncheckedPanel` ("I couldn't check this project" with a reason per signal, no health).
+- Task 25: the page now loads scenarios from `/api/pet`: Break it, Heal it and Reset buttons (`aria-pressed`, Reset always enabled), demo-mode note with a link to the scanned commit, error banner with retry that keeps the last good scenario.

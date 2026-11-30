@@ -1,23 +1,51 @@
-import { useEffect, useState } from 'react';
-
-type ApiStatus = 'checking' | 'ok' | 'unavailable';
+import { DemoControls } from './features/demo/DemoControls.js';
+import { ProvenanceNote } from './features/demo/ProvenanceNote.js';
+import { useScenario } from './features/demo/useScenario.js';
+import { PetStage } from './features/pet/PetStage.js';
+import { StatList } from './features/pet/StatList.js';
+import { SymptomList } from './features/symptoms/SymptomList.js';
+import { UncheckedPanel } from './features/symptoms/UncheckedPanel.js';
 
 export function App() {
-  const [api, setApi] = useState<ApiStatus>('checking');
-
-  useEffect(() => {
-    fetch('/api/hello')
-      .then((r) => (r.ok ? setApi('ok') : setApi('unavailable')))
-      .catch(() => setApi('unavailable'));
-  }, []);
-
+  const { selected, status, data, select, retry } = useScenario();
+  const showing = data && (status !== 'loading' || data.scenario === selected) ? data : null;
   return (
-    <main className="page">
-      <h1>Hello, Mulch</h1>
-      <p>Repo Ghoul is waking up. The pet is coming soon.</p>
-      <p role="status">
-        API: {api === 'checking' ? 'checking...' : api === 'ok' ? 'online' : 'unavailable'}
-      </p>
-    </main>
+    <div className="page">
+      <header>
+        <h1>Repo Ghoul</h1>
+        <p>A pet that lives in your repo and shows its real health.</p>
+      </header>
+      <main className="stack">
+        <DemoControls selected={selected} onSelect={select} />
+        {status === 'loading' && !showing && <p role="status">Loading Mulch...</p>}
+        {status === 'error' && (
+          <div role="alert" className="notice">
+            <p>
+              Could not load the {selected} scenario.
+              {showing ? ` Still showing the ${showing.scenario} scenario.` : ''}
+            </p>
+            <button type="button" className="btn" onClick={retry}>
+              Try again
+            </button>
+          </div>
+        )}
+        {showing && (
+          <>
+            <ProvenanceNote file={showing} />
+            {showing.pet.kind === 'checked' ? (
+              <div className="layout">
+                <PetStage pet={showing.pet} />
+                <div className="stack">
+                  <StatList pet={showing.pet} />
+                  <SymptomList symptoms={showing.pet.symptoms} />
+                </div>
+              </div>
+            ) : (
+              <UncheckedPanel pet={showing.pet} />
+            )}
+          </>
+        )}
+      </main>
+    </div>
   );
 }
