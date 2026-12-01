@@ -43,3 +43,4 @@
 - Task 6 (spec 02): Vet custom agent `.kiro/agents/vet.json` with prompt `vet-prompt.md` (limited tools, one fix per run, no tests deleted, alt text rules).
 - Task 7 (spec 02): the Vet fixed four symptoms on the broken demo (failing test, lint, images without alt, outdated dependencies), health 16 -> 90; added a Dependencies rule to the Vet prompt.
 - Spec 02 task 8: pure `reactionLine` in core (Mulch's one-line reaction) and CLI flag `--line` (not combinable with `--json`).
+- Task 9: `inject-symptoms-on-prompt` hook (UserPromptSubmit) with `symptoms-hook` script in mcp-server; missing state prints a note and exits 0.

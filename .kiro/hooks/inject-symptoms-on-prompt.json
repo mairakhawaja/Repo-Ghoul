@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Inject Repo Ghoul symptoms on prompt",
+      "trigger": "UserPromptSubmit",
+      "description": "On each prompt, print the saved pet symptoms of the target project so the agent sees them. Read-only; a missing state prints a one-line note and exits 0.",
+      "timeout": 10,
+      "action": {
+        "type": "command",
+        "command": "REPOGHOUL_ROOT=../repo-ghoul-demo node packages/mcp-server/dist/symptoms-hook.js"
+      }
+    }
+  ]
+}
