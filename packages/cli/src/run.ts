@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { createLogger, evaluate, type Logger, type PetState } from '@repo-ghoul/core';
+import { createLogger, evaluate, reactionLine, type Logger, type PetState } from '@repo-ghoul/core';
 import { scan as realScan, type ScanResult } from '@repo-ghoul/scanner';
 import { parseArgs, USAGE } from './args.js';
 import { formatPet } from './format.js';
@@ -28,7 +28,13 @@ export async function runCli(argv: string[], deps: RunDeps): Promise<number> {
   const { cwd } = deps;
   const log = deps.logger ?? createLogger('cli');
   const print = (pet: PetState) =>
-    deps.stdout(args.json ? `${JSON.stringify(pet, null, 2)}\n` : `${formatPet(pet)}\n`);
+    deps.stdout(
+      args.line
+        ? `${reactionLine(pet)}\n`
+        : args.json
+          ? `${JSON.stringify(pet, null, 2)}\n`
+          : `${formatPet(pet)}\n`,
+    );
   if (!existsSync(join(cwd, 'package.json'))) {
     deps.stderr(`repoghoul: no package.json in ${cwd}. Run it from the root of a JS/TS project.\n`);
     return EXIT_FAILED;

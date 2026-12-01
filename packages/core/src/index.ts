@@ -7,3 +7,4 @@ export * from './engine/mood.js';
 export * from './engine/progress.js';
 export * from './engine/symptoms.js';
 export * from './engine/symptom-text.js';
+export * from './engine/reaction.js';

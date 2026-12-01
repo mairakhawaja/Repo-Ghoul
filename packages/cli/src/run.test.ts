@@ -50,6 +50,11 @@ const scanning = (signals: Signals) => async (): Promise<ScanResult> => ({
 const stateFile = () => join(dir, '.repoghoul', 'state.json');
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 describe('runCli', () => {
+  it("scan --line prints only Mulch's line", async () => {
+    setup();
+    expect(await go(['scan', '--line'], scanning(sick))).toBe(EXIT_OK);
+    expect(out).toBe('Some tests are failing. But I feel fine overall!\n');
+  });
   it('exits 2 with usage on a bad argument', async () => {
     setup();
     expect(await go(['dance'])).toBe(EXIT_USAGE);
