@@ -41,3 +41,4 @@
 - Task 4 (spec 02): registered the `repo-ghoul` MCP server in `.kiro/settings/mcp.json` (stdio, `node packages/mcp-server/dist/bin.js`, `REPOGHOUL_ROOT=../repo-ghoul-demo`).
 - Spec 02 task 5: demo target ready, `repo-ghoul-demo` on local branch `vet-demo-broken` at the broken commit (scan: health 16, ghoul).
 - Task 6 (spec 02): Vet custom agent `.kiro/agents/vet.json` with prompt `vet-prompt.md` (limited tools, one fix per run, no tests deleted, alt text rules).
+- Task 7 (spec 02): the Vet fixed four symptoms on the broken demo (failing test, lint, images without alt, outdated dependencies), health 16 -> 90; added a Dependencies rule to the Vet prompt.

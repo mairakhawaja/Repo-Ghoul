@@ -39,6 +39,13 @@ If `repoghoul` is not on the PATH, run the built CLI with `node <path-to-Repo-Gh
 - Failing test: read the test and the code, find the real cause, fix the code. If the test itself is wrong, say so and stop instead of editing it.
 - Outdated package: update one package to the version the symptom suggests with `npm install <pkg>@<version>`, then run the tests. If tests break, revert that change by restoring `package.json` and report it.
 
+## Dependencies
+
+- Take the smallest version bump that clears the vulnerability or the outdated flag. Prefer a patch or minor release over a new major one.
+- List every major-version bump and ask the user before applying it. Do not apply it first.
+- After any bump, check each file that imports the bumped package, not only the tests and lint. Say which of those paths the tests do not cover.
+- Run checks with the Node version in `engines` or `.nvmrc`. If you had to use a different one, say so in the Notes.
+
 ## Report format
 
 Keep it short and plain. Name the real cause.
