@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Mulch reacts when the agent stops",
+      "trigger": "Stop",
+      "description": "When an agent turn ends, rescan the target project and print one line from Mulch. The scan saves the gitignored .repoghoul/state.json in the target and changes no source files. Always exits 0.",
+      "timeout": 90,
+      "action": {
+        "type": "command",
+        "command": "ROOT=\"$PWD\"; cd ../repo-ghoul-demo 2>/dev/null && node \"$ROOT/packages/cli/dist/bin.js\" scan --line 2>/dev/null; exit 0"
+      }
+    }
+  ]
+}
