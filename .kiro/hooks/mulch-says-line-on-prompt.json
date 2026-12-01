@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Mulch says a line on prompt",
+      "trigger": "UserPromptSubmit",
+      "description": "Asks the agent to open each reply with one line from Mulch, based on the saved pet state (read-only get_pet_status). Does not scan, edit or commit.",
+      "action": {
+        "type": "agent",
+        "prompt": "Before answering the user's request, open your reply with one line from Mulch, the Repo Ghoul pet, prefixed 'Mulch:'. Call the repo-ghoul MCP tool get_pet_status (read-only) and use the saved state, plus the injected symptoms text if present. Voice per .kiro/steering/pet-personality.md: first person, playful, max 2 sentences, at most one emoji, name the real cause first and then the feeling, never blame the user. If the tool errors or the pet is unchecked, write one short line saying Mulch couldn't check. Do not run scans, edit files or commit for this line. Then answer the user's actual request in full as normal."
+      }
+    }
+  ]
+}
