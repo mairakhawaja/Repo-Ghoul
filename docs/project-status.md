@@ -7,7 +7,7 @@ Last updated: 2026-12-01 (spec 01 done, MVP live; spec 02 tasks 1-9 done)
 - Live URL: https://repo-ghoul-web.vercel.app/ (API `/api/hello` verified logged out)
 - Pet: **Mulch**, the Spore Sprite (pixel SVG, spooky-cute).
 - Capacity: about 5 h/day. Build days left: Nov 29, Nov 30, Dec 1, Dec 2 (about 20 h). Dec 3 is video and write-up.
-- Phase: spec 01 complete (task 9 closed: `test-related-on-save` fired in the new workspace); spec 02 requirements, design and tasks approved; spec 02 tasks 1-9 done (task 9: `inject-symptoms-on-prompt` UserPromptSubmit command hook runs `packages/mcp-server/dist/symptoms-hook.js` (saved list_symptoms-style text, missing state is a one-line note, exit 0), written and tested, firing in Kiro pending user test; task 8: pure `reactionLine` in core and `scan --line`, table and property tests, mutation-checked; task 7: Vet run four times on the broken demo, health 16 -> 90, Dependencies rule added to the prompt; task 6: Vet agent `.kiro/agents/vet.json` and `vet-prompt.md` written, JSON validated, not yet run; task 5: `repo-ghoul-demo` on local branch `vet-demo-broken` at the broken commit, scan gives 16, ghoul; task 4: MCP server registered in `.kiro/settings/mcp.json` by hand, verified from the shell only; `packages/mcp-server` scaffold, state reader, `getPetStatus`/`listSymptoms` handlers, stdio server with spawned test). Next: spec 02 task 10. Decisions: no `feed` tool; `--line` and `--quick` approved; demo fixes on a local branch of `repo-ghoul-demo`, not pushed.
+- Phase: spec 01 complete (task 9 closed: `test-related-on-save` fired in the new workspace); spec 02 requirements, design and tasks approved; spec 02 tasks 1-9 done (task 9: `inject-symptoms-on-prompt` UserPromptSubmit command hook runs `packages/mcp-server/dist/symptoms-hook.js` (saved list_symptoms-style text, missing state is a one-line note, exit 0), written, tested and fired in Kiro (stdout reaches the agent); task 8: pure `reactionLine` in core and `scan --line`, table and property tests, mutation-checked; task 7: Vet run four times on the broken demo, health 16 -> 90, Dependencies rule added to the prompt; task 6: Vet agent `.kiro/agents/vet.json` and `vet-prompt.md` written, JSON validated, not yet run; task 5: `repo-ghoul-demo` on local branch `vet-demo-broken` at the broken commit, scan gives 16, ghoul; task 4: MCP server registered in `.kiro/settings/mcp.json` by hand, verified from the shell only; `packages/mcp-server` scaffold, state reader, `getPetStatus`/`listSymptoms` handlers, stdio server with spawned test). Next: spec 02 task 10. Decisions: no `feed` tool; `--line` and `--quick` approved; demo fixes on a local branch of `repo-ghoul-demo`, not pushed.
 
 ## Decisions and defaults (assumptions to veto)
 | Topic | Decision |
@@ -37,7 +37,7 @@ Specs (`.kiro/specs/`), in build order:
 4. `04-readme-badge` (stretch): SVG badge.
 5. `05-github-action-and-power` (stretch): headless CLI in Actions, Power packaging.
 
-Hooks (`.kiro/hooks/`): created: `docs-on-task-complete`, `test-related-on-save`. Planned in spec 02: `inject-symptoms-on-prompt`, `pet-reacts-on-agent-stop`, `rescan-on-save`.
+Hooks (`.kiro/hooks/`): created: `docs-on-task-complete`, `test-related-on-save`, `inject-symptoms-on-prompt` (built and fired). Planned in spec 02: `pet-reacts-on-agent-stop`, `rescan-on-save`.
 
 Other: `.kiro/settings/mcp.json` (repo-ghoul server, browser MCP, docs MCP); `.kiro/agents/vet.json` plus its prompt; `LICENSE` (MIT); `.nvmrc`; `README.md`.
 
