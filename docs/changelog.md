@@ -18,7 +18,7 @@
 - Task 12: basic image check (images without alt in HTML/JSX/TSX) as the MVP accessibility signal.
 - Task 13: lint (ESLint JSON) and dependency (npm outdated + audit) collectors with injectable runner.
 - Task 10: Vercel deploy live (API route verified logged out, Node 24.22.3 on Vercel).
-- Task 10 follow-up: added `mulch-says-line-on-prompt` (UserPromptSubmit, agent action) so Mulch's reaction line shows in the reply; firing pending user test.
+- Task 10 follow-up: added `mulch-says-line-on-prompt` (UserPromptSubmit, agent action) so Mulch's reaction line shows in the reply; fired in Kiro.
 - Task 13b: optional `repoghoul.config.json` ignore list (globs, default empty) honoured by the TODO and image-alt collectors; documented in README.
 - Task 14: tests collector (`npm test` with Vitest/Jest JSON report, 120s timeout; no script gives 0/0).
 - Task 15: scanner orchestrator `scan(cwd)`: config first (error stops the scan), six collectors in parallel with timeouts, failures become `unknown`, timings logged.
