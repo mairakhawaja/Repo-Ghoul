@@ -1,13 +1,13 @@
 # Project status
 
-Last updated: 2026-12-01 (spec 01 done, MVP live; spec 02 tasks 1-10 done, task 10 hook built and fired)
+Last updated: 2026-12-02 (spec 01 done, MVP live; spec 02 done: MCP server, Vet agent and three hooks built, task 11 cut)
 
 ## Snapshot
 - Hackathon: Kiroween 2026, category Resurrection. Deadline Fri 2026-12-04, 2:00 pm PT. Target submit: Dec 4 by 10:00 am PT (Dec 3 evening if possible).
 - Live URL: https://repo-ghoul-web.vercel.app/ (API `/api/hello` verified logged out)
 - Pet: **Mulch**, the Spore Sprite (pixel SVG, spooky-cute).
 - Capacity: about 5 h/day. Build days left: Nov 29, Nov 30, Dec 1, Dec 2 (about 20 h). Dec 3 is video and write-up.
-- Phase: spec 01 complete (task 9 closed: `test-related-on-save` fired in the new workspace); spec 02 requirements, design and tasks approved; spec 02 tasks 1-10 written (task 10: `pet-reacts-on-agent-stop` Stop command hook runs `scan --line` in the demo root, always exits 0, built and fired in Kiro: Stop trigger fires and rescans, but its stdout is not shown in chat (kept as a silent rescan; Mulch's line now comes from the new `mulch-says-line-on-prompt` UserPromptSubmit agent hook, fired 2026-12-01: reply opens with Mulch's line); task 9: `inject-symptoms-on-prompt` UserPromptSubmit command hook runs `packages/mcp-server/dist/symptoms-hook.js` (saved list_symptoms-style text, missing state is a one-line note, exit 0), written, tested and fired in Kiro (stdout reaches the agent); task 8: pure `reactionLine` in core and `scan --line`, table and property tests, mutation-checked; task 7: Vet run four times on the broken demo, health 16 -> 90, Dependencies rule added to the prompt; task 6: Vet agent `.kiro/agents/vet.json` and `vet-prompt.md` written, JSON validated, not yet run; task 5: `repo-ghoul-demo` on local branch `vet-demo-broken` at the broken commit, scan gives 16, ghoul; task 4: MCP server registered in `.kiro/settings/mcp.json` by hand, verified from the shell only; `packages/mcp-server` scaffold, state reader, `getPetStatus`/`listSymptoms` handlers, stdio server with spawned test). Next: user tests the new prompt hook, then spec 02 task 11. Decisions: no `feed` tool; `--line` and `--quick` approved; demo fixes on a local branch of `repo-ghoul-demo`, not pushed.
+- Phase: spec 02 done (tasks 1-10 and 12; task 11 `rescan-on-save` cut because the Stop hook already rescans each turn); MCP server, Vet agent and the three spec 02 hooks are built and were run in Kiro; the Vet took the broken demo from health 16 to 90 in 4 runs. Earlier detail: spec 01 complete (task 9 closed: `test-related-on-save` fired in the new workspace); spec 02 requirements, design and tasks approved; spec 02 tasks 1-10 written (task 10: `pet-reacts-on-agent-stop` Stop command hook runs `scan --line` in the demo root, always exits 0, built and fired in Kiro: Stop trigger fires and rescans, but its stdout is not shown in chat (kept as a silent rescan; Mulch's line now comes from the new `mulch-says-line-on-prompt` UserPromptSubmit agent hook, fired 2026-12-01: reply opens with Mulch's line); task 9: `inject-symptoms-on-prompt` UserPromptSubmit command hook runs `packages/mcp-server/dist/symptoms-hook.js` (saved list_symptoms-style text, missing state is a one-line note, exit 0), written, tested and fired in Kiro (stdout reaches the agent); task 8: pure `reactionLine` in core and `scan --line`, table and property tests, mutation-checked; task 7: Vet run four times on the broken demo, health 16 -> 90, Dependencies rule added to the prompt; task 6: Vet agent `.kiro/agents/vet.json` and `vet-prompt.md` written, JSON validated, not yet run; task 5: `repo-ghoul-demo` on local branch `vet-demo-broken` at the broken commit, scan gives 16, ghoul; task 4: MCP server registered in `.kiro/settings/mcp.json` by hand, verified from the shell only; `packages/mcp-server` scaffold, state reader, `getPetStatus`/`listSymptoms` handlers, stdio server with spawned test). Next: record footage (storyboard shots 4-6). Decisions: no `feed` tool; `--line` and `--quick` approved; demo fixes on a local branch of `repo-ghoul-demo`, not pushed.
 
 ## Decisions and defaults (assumptions to veto)
 | Topic | Decision |
@@ -39,7 +39,7 @@ Specs (`.kiro/specs/`), in build order:
 
 Hooks (`.kiro/hooks/`): created: `docs-on-task-complete`, `test-related-on-save`, `inject-symptoms-on-prompt` (built and fired), `pet-reacts-on-agent-stop` (fired, silent rescan), `mulch-says-line-on-prompt` (built and fired). Task 11 `rescan-on-save` cut (Stop hook already rescans each turn).
 
-Other: `.kiro/settings/mcp.json` (repo-ghoul server, browser MCP, docs MCP); `.kiro/agents/vet.json` plus its prompt; `LICENSE` (MIT); `.nvmrc`; `README.md`.
+Other: `.kiro/settings/mcp.json` (one server, `repo-ghoul`, added by hand because Kiro blocks agent writes under `.kiro/settings/`; no browser or docs MCP entries); `.kiro/agents/vet.json` plus its prompt; `LICENSE` (MIT); `.nvmrc`; `README.md`.
 
 Docs (`docs/`): `architecture.md` (written), `changelog.md`, `project-status.md` (this file), `kiro-journal.md`.
 
@@ -49,7 +49,7 @@ Docs (`docs/`): `architecture.md` (written), `changelog.md`, `project-status.md`
 | Sun Nov 29 | Scaffold monorepo, `core` types, pet engine with property tests (tasks 1-9). | `npm test` passes the invariants |
 | Mon Nov 30 | Deploy "hello, Mulch" first. Scanner incl. thin image-alt check, CLI, demo repo, scenarios from real commits (tasks 10-19). | `repoghoul status` works; broken scenario is a ghoul |
 | Tue Dec 1 | API, web page with sprites, Break/Heal/Reset, Playwright, production deploy (tasks 20-29). | **MVP live, judges can click Break/Heal** |
-| Wed Dec 2 | Spec 02: MCP server, Vet agent fixing real problems, 3 more hooks, rough footage (see its outline). Badge or axe only if ahead. | Storyboard shots 4-6 captured |
+| Wed Dec 2 | Spec 02: MCP server, Vet agent fixing real problems, 3 more hooks (built; task 11 cut), rough footage (see its outline). Badge or axe only if ahead. | Storyboard shots 4-6 captured |
 | Thu Dec 3 | No build work. Video edit and upload, write-up from the journal, Devpost text, blog post, social post, README polish. | Everything drafted |
 | Fri Dec 4 | Final checks: public repo shows `.kiro/`, URL works logged out, video public. Submit by 10:00 am PT. | Submitted |
 

@@ -46,3 +46,4 @@
 - Spec 02 task 8: pure `reactionLine` in core (Mulch's one-line reaction) and CLI flag `--line` (not combinable with `--json`).
 - Task 9: `inject-symptoms-on-prompt` hook (UserPromptSubmit) with `symptoms-hook` script in mcp-server; missing state prints a note and exits 0.
 - Task 10: hook `pet-reacts-on-agent-stop` (Stop, command) prints Mulch's line from `scan --line` in the demo project; always exits 0.
+- Task 12 (spec 02): docs check. Architecture gets the MCP server and hook flow, status lists the hooks and Vet agent as built, README gets MCP and Vet setup steps. Task 11 (`rescan-on-save`) cut: the Stop hook already rescans each turn.

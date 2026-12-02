@@ -15,6 +15,31 @@ npm install
 npm test
 ```
 
+## Kiro setup: MCP server and Vet
+
+Build once (the MCP server and CLI run from `dist`):
+```sh
+npx tsc -b
+```
+
+MCP server: `.kiro/settings/mcp.json` registers it. Kiro blocks agent writes to that folder, so add the file by hand. It points at the project to watch with `REPOGHOUL_ROOT` (default: the current directory):
+```json
+{
+  "mcpServers": {
+    "repo-ghoul": {
+      "command": "node",
+      "args": ["packages/mcp-server/dist/bin.js"],
+      "env": { "REPOGHOUL_ROOT": "../repo-ghoul-demo" }
+    }
+  }
+}
+```
+The server reads `.repoghoul/state.json` in that project, so run `repoghoul scan` there first. It offers two read-only tools, `get_pet_status` and `list_symptoms`. A Kiro restart may be needed after the build.
+
+Vet: the agent is `.kiro/agents/vet.json` (prompt in `vet-prompt.md`). In the Kiro IDE chat, type `/vet`, then ask it to fix a named symptom.
+
+Hooks live in `.kiro/hooks/`: `inject-symptoms-on-prompt`, `mulch-says-line-on-prompt` and `pet-reacts-on-agent-stop` (spec 02), plus `docs-on-task-complete` and `test-related-on-save`. The two spec 02 command hooks use the `../repo-ghoul-demo` path, so edit it for your own project.
+
 ## Configuration
 
 Repo Ghoul works with no configuration. To leave files out of the file-based checks (TODO notes and the image alt-text check), add `repoghoul.config.json` to the root of the project you scan:
