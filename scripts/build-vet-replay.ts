@@ -100,7 +100,13 @@ interface RunRecord {
 interface SessionRecord {
   label: string;
   agent: string;
-  target: { repo: string; branch: string; startCommit: string; note: string };
+  target: {
+    repo: string;
+    branch: string;
+    startCommit: string;
+    sessionCommit: string;
+    note: string;
+  };
   dates: string;
   startSources: string[];
   runs: RunRecord[];
@@ -127,6 +133,8 @@ export interface ReplayStep {
   code?: { file: string; before: string; after: string };
   list?: { label: string; value: string; tag?: string }[];
   health?: { from: number; to: number };
+  /** A link to check the step for yourself (the summary links the Vet's diff on GitHub). */
+  link?: { label: string; url: string };
   /** Index into `checkpoints`: what the device shows during this step. */
   checkpoint: number;
   sources: string[];
@@ -137,7 +145,7 @@ export interface VetSessionFile {
   /** Timestamp of the scan of the broken commit, for the pet shown before the visit. */
   startAt: string;
   agent: string;
-  target: SessionRecord['target'] & { commitUrl: string };
+  target: SessionRecord['target'] & { commitUrl: string; diffUrl: string };
   runs: { n: number; prompt: string }[];
   /** The symptoms at the start, in the engine's order (from the scan of the broken commit). */
   symptoms: Symptom[];
@@ -145,7 +153,7 @@ export interface VetSessionFile {
   steps: ReplayStep[];
 }
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
-const DIFF_SOURCE = 'git diff of repo-ghoul-demo (vet-demo-broken against 5b63ee9)';
+const DIFF_SOURCE = 'git diff of repo-ghoul-demo, 5b63ee9 to fb2671e (branch vet-session)';
 const FILE_FOR: Record<string, string> = {
   tests: 'src/money.js',
   lint: 'src/legacy.js',
@@ -266,7 +274,14 @@ export function buildReplay(
         bumps.length === run.expect?.packages,
         `run 4: diff updates ${bumps.length} packages, journal says ${run.expect?.packages}`,
       );
+      const majors = bumps.filter((b) => major(b.from) !== major(b.to)).length;
       fix.title = `Updated ${bumps.length} packages in package.json and package-lock.json.`;
+      fix.details.unshift(
+        `${COUNT[majors] ?? majors} of the ${bumps.length} are major version bumps.`.replace(
+          /^./,
+          (c) => c.toUpperCase(),
+        ),
+      );
       fix.list = bumps.map((b) => ({
         label: b.name,
         value: `${b.from} → ${b.to}`,
@@ -296,6 +311,8 @@ export function buildReplay(
       sources: [run.sources[0] ?? '', run.sources[2] ?? ''],
     });
   });
+  const repoUrl = broken.commit.url.replace(/\/commit\/[0-9a-f]+$/, '');
+  const diffUrl = `${repoUrl}/compare/${session.target.startCommit}...${session.target.branch}`;
   const first = checkpoints[0];
   const last = checkpoints[checkpoints.length - 1];
   if (!first || !last) throw new Error('unreachable');
@@ -305,6 +322,7 @@ export function buildReplay(
     title: `After the visit: health ${first.health} → ${last.health} in ${COUNT[session.runs.length] ?? session.runs.length} /vet prompts.`,
     details: session.afterNotes,
     health: { from: first.health, to: last.health },
+    link: { label: "See the Vet's diff on GitHub", url: diffUrl },
     checkpoint: checkpoints.length - 1,
     sources: session.afterSources,
   });
@@ -313,7 +331,7 @@ export function buildReplay(
     dates: session.dates,
     startAt: pet.at,
     agent: session.agent,
-    target: { ...session.target, commitUrl: broken.commit.url },
+    target: { ...session.target, commitUrl: broken.commit.url, diffUrl },
     runs: session.runs.map((r) => ({ n: r.n, prompt: r.prompt })),
     symptoms: pet.symptoms,
     checkpoints,
@@ -331,10 +349,18 @@ if (isMain) {
   const broken = JSON.parse(
     readFileSync(resolve(root, 'fixtures/scenarios/broken.json'), 'utf8'),
   ) as ScenarioFile;
+  // Commit to commit, so the replay is the pushed branch, not whatever is in the working tree.
+  const head = execFileSync('git', ['-C', demo, 'rev-parse', session.target.sessionCommit], {
+    encoding: 'utf8',
+  }).trim();
+  if (head !== session.target.sessionCommit)
+    throw new Error('session commit not found in the demo repo');
   const diffOf = (file: string) =>
-    execFileSync('git', ['-C', demo, 'diff', session.target.startCommit, '--', file], {
-      encoding: 'utf8',
-    });
+    execFileSync(
+      'git',
+      ['-C', demo, 'diff', session.target.startCommit, session.target.sessionCommit, '--', file],
+      { encoding: 'utf8' },
+    );
   const out = buildReplay(session, broken, diffOf);
   const target = resolve(root, 'apps/web/src/features/replay/vet-session.json');
   writeFileSync(target, `${JSON.stringify(out, null, 2)}\n`);

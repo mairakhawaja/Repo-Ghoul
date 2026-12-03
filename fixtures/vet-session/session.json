@@ -4,9 +4,10 @@
   "agent": ".kiro/agents/vet.json, run as /vet in the Kiro IDE chat",
   "target": {
     "repo": "repo-ghoul-demo",
-    "branch": "vet-demo-broken",
+    "branch": "vet-session",
     "startCommit": "5b63ee9f85ff65e8e7d52f58b97db64f73607053",
-    "note": "The Vet's changes are uncommitted on this local branch. The demo's 'healed' commit (c0e224b) was made earlier by hand and is not the Vet's work."
+    "sessionCommit": "fb2671e0a8a92c57a27a32fdab07ffb97739de33",
+    "note": "The Vet's edits were committed unchanged as fb2671e (branch vet-session) after the session. The demo's 'healed' commit (c0e224b) was made earlier by hand and is not the Vet's work."
   },
   "dates": "30 Nov to 1 Dec 2026 (UTC)",
   "startSources": [

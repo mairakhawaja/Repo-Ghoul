@@ -67,6 +67,15 @@
     transform 160ms var(--ease-out),
     box-shadow 160ms var(--ease-out);
 }
+/* The chart's buttons press the same way as the keys (asymmetric, 80ms down, 160ms back). */
+.btn {
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+.btn:active {
+  transition-duration: 80ms;
+}
 /* Asymmetric: the key goes down fast, under the finger (80ms), and comes back a little slower. */
 .key:active,
 .key[aria-pressed='true'] {
@@ -620,12 +629,12 @@
    pace for as long as the step stays up (linear: it is a progress bar) and stops on Pause.
    A stat that changed at a rescan flashes its highlight in. */
 .replay-step {
-  animation: replay-in 240ms var(--ease-out) both;
+  animation: replay-in 180ms var(--ease-out) both;
 }
 @keyframes replay-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
 }
 .replay-timer__fill {
@@ -652,6 +661,15 @@
   animation: fade-in 200ms var(--ease-out) both;
 }
 
+/* ---------- Pause animations (WCAG 2.2.2) ----------
+   The ambient loops start by themselves and run for more than 5 seconds, so the page offers a
+   way to pause them. Paused loops hold their current frame. Break, Heal and Reset still play,
+   because each is short and starts only when the visitor asks for it. */
+.world[data-paused='true']
+  :is(.scene-layer, .firefly, .blink, .sprite-body, .mulch-glow, .vet-flyer__tilt, .vet-glow) {
+  animation-play-state: paused;
+}
+
 /* ---------- Reduced motion: fewer and gentler, not zero ----------
    Movement goes: no shake, flight, drift, bob, blink, hatch, sparkles, bounce or wilt. What stays
    is what helps: a short fade where something appears, changes or is replaced, and colour. */
@@ -672,6 +690,7 @@
     display: none;
   }
   .key,
+  .btn,
   .mini-fill,
   .symptoms li::after {
     transition: none;
@@ -700,7 +719,8 @@
   .replay-step {
     animation: fade-in 200ms var(--ease-out) both;
   }
-  .replay-timer {
+  .replay-timer,
+  .motion-toggle {
     display: none;
   }
   .replay-stats li[data-changed='true'] {

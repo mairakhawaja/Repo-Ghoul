@@ -13,6 +13,7 @@ export function App() {
   const stage = useStage({ selected, data, reduced });
   const replay = useReplay(SESSION);
   const [breakSignal, setBreakSignal] = useState(0);
+  const [paused, setPaused] = useState(false);
   const closeReplay = replay.close;
   const replayOpen = replay.open;
   const onSelect = useCallback(
@@ -41,6 +42,7 @@ export function App() {
         data-step={stage.step}
         data-motion={stage.motion}
         {...(replay.open ? { 'data-replay': 'true' } : {})}
+        {...(paused ? { 'data-paused': 'true' } : {})}
       >
         <div className="page">
           <header className="intro">
@@ -55,6 +57,14 @@ export function App() {
               </p>
               <p className="hint">Try it: press Break, then Heal.</p>
             </div>
+            <button
+              type="button"
+              className="btn motion-toggle"
+              aria-pressed={paused}
+              onClick={() => setPaused((p) => !p)}
+            >
+              Pause animations
+            </button>
           </header>
           {status === 'error' && (
             <div role="alert" className="notice">

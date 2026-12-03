@@ -15,9 +15,14 @@
   /* Text shades, derived so small text reaches 4.5:1 on its surface. */
   --color-lilac: #cbb9d0; /* muted text on plum and dusk */
   --color-ember: #a3410c; /* dark pumpkin: text and strokes on cream paper */
-  /* Decorative edges, never used for text. */
+  /* Decorative edges and materials, never used for text. */
   --edge-brown: #4a2c18;
   --edge-candle: #b8862b;
+  --cap-light: #8a5530;
+  --board-grain: #7a4d2c;
+  --metal-light: #ece3d3;
+  --metal-dark: #a99c86;
+  --metal-edge: #5a5348;
   /* Page backgrounds per mood. A glow of GLOW_ALPHA (0.22) is laid over them. */
   --world-quiet: #2e1a3a;
   --world-happy: #34203f;
@@ -59,6 +64,15 @@ h3 {
   margin: 0 0 var(--space-2);
   line-height: 1.25;
   overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
 }
 h2 {
   font-size: 1.05rem;
@@ -167,6 +181,27 @@ code {
   margin: 0 0 var(--space-1);
   font-size: 0.95rem;
 }
+.btn.motion-toggle {
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  background: transparent;
+  color: var(--color-cream);
+  border: 0.15rem solid var(--color-lilac);
+  box-shadow: none;
+  font-size: 0.875rem;
+  --focus: var(--color-candle);
+}
+.btn.motion-toggle[aria-pressed='true'] {
+  background: var(--color-cream);
+  color: var(--color-plum);
+  border-color: var(--color-cream);
+}
+@media (min-width: 64rem) {
+  .btn.motion-toggle {
+    margin-top: 0;
+    align-self: end;
+  }
+}
 .hint {
   margin: 0;
   color: var(--color-candle);
@@ -272,7 +307,7 @@ code {
     radial-gradient(circle 0.55rem at 70% 26%, var(--color-cream) 96%, transparent 100%),
     radial-gradient(circle 0.85rem at 86% 64%, var(--color-cream) 96%, transparent 100%),
     linear-gradient(var(--shade), var(--shade)),
-    linear-gradient(to bottom, #8a5530, var(--color-brown) 72%);
+    linear-gradient(to bottom, var(--cap-light), var(--color-brown) 72%);
   box-shadow:
     inset 0 0.4rem 0 rgb(255 255 255 / 0.14),
     0 0.4rem 0 var(--edge-brown);
@@ -484,15 +519,16 @@ code {
   appearance: none;
   min-width: var(--tap);
   min-height: 3.4rem;
-  padding: 0.4rem 0.15rem;
+  padding: 0.4rem 0.1rem;
   background: var(--face);
   color: var(--ink);
   border: 0.15rem solid var(--edge);
   border-radius: 1.2rem;
   font-family: var(--font-pixel);
-  font-size: clamp(0.5rem, 2.3vw, 0.66rem);
-  line-height: 1.2;
-  white-space: nowrap;
+  /* Never under 11px. On narrow phones the label wraps to two lines rather than shrinking. */
+  font-size: clamp(0.6875rem, 2.9vw, 0.75rem);
+  line-height: 1.35;
+  text-wrap: balance;
   cursor: pointer;
   box-shadow:
     0 0.4rem 0 var(--edge),
@@ -523,7 +559,7 @@ code {
   padding: 1.9rem 0.8rem 0.5rem;
   background:
     linear-gradient(var(--shade), var(--shade)),
-    repeating-linear-gradient(95deg, #7a4d2c 0 0.5rem, var(--color-brown) 0.5rem 1.1rem);
+    repeating-linear-gradient(95deg, var(--board-grain) 0 0.5rem, var(--color-brown) 0.5rem 1.1rem);
   border: 0.25rem solid var(--edge-brown);
   border-radius: 1rem;
   box-shadow:
@@ -538,8 +574,8 @@ code {
   width: 7rem;
   height: 1.9rem;
   transform: translateX(-50%);
-  background: linear-gradient(#ece3d3, #a99c86);
-  border: 0.2rem solid #5a5348;
+  background: linear-gradient(var(--metal-light), var(--metal-dark));
+  border: 0.2rem solid var(--metal-edge);
   border-radius: 0.45rem;
 }
 .clip::after {
@@ -1059,6 +1095,10 @@ code {
   content: '• ';
   color: var(--color-ember);
 }
+.replay-link {
+  margin: 0;
+  font-weight: 800;
+}
 .replay-source {
   margin: 0.1rem 0 0;
   color: var(--color-brown);
@@ -1141,7 +1181,7 @@ code {
   color: var(--color-candle);
   border: 0.15rem solid var(--color-candle);
   border-radius: 0.3rem;
-  font: 400 0.55rem/1.2 var(--font-pixel);
+  font: 400 0.6875rem/1.2 var(--font-pixel);
   text-transform: uppercase;
 }
 
@@ -1207,7 +1247,7 @@ code {
   }
   .intro {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: end;
     gap: var(--space-4);
     max-width: none;
@@ -1288,10 +1328,22 @@ code {
     align-self: end;
   }
 }
+/* Narrow phones: a little less page margin and key spacing, so the three key labels each fit on
+   one line at the 11px floor (the pixel font is 1em per letter: "Break it" is 88px). */
 @media (max-width: 24rem) {
+  .page {
+    padding-inline: 0.6rem;
+  }
   .device-body {
     width: 94%;
-    padding-inline: 0.7rem;
+    padding-inline: 0.5rem;
+  }
+  .keys {
+    gap: 0.4rem;
+  }
+  .key {
+    padding-inline: 0;
+    border-width: 0.12rem;
   }
   .paper {
     padding-inline: 0.75rem;

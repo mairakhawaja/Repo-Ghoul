@@ -32,6 +32,9 @@
 }
 .t-digit {
   display: inline-block;
+}
+/* Changed from the recipe: the hint only while digits move, not at rest. */
+.t-digit-group.is-animating .t-digit {
   will-change: transform, opacity, filter;
 }
 .t-digit-group.is-animating .t-digit {

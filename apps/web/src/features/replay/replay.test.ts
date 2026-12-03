@@ -94,12 +94,22 @@ describe('the replay data is the real session', () => {
     expect(fix(2)?.title).toContain('Removed 24 unused constants from src/legacy.js');
     expect(fix(3)?.list).toHaveLength(6);
     expect(fix(4)?.list).toHaveLength(10);
-    // The diff has six: @eslint/js went 8 -> 10 with eslint. (The journal's tuning note said five.)
+    // Six major bumps: @eslint/js went 8 -> 10 together with eslint.
     expect(
       fix(4)
         ?.list?.filter((p) => p.tag === 'major')
         .map((p) => p.label),
     ).toEqual(['@eslint/js', 'chalk', 'commander', 'eslint', 'globals', 'node-fetch']);
+  });
+  it("links the summary to the Vet's diff on the pushed vet-session branch", () => {
+    const after = SESSION.steps.at(-1);
+    expect(after?.link?.url).toBe(
+      'https://github.com/mairakhawaja/repo-ghoul-demo/compare/5b63ee9f85ff65e8e7d52f58b97db64f73607053...vet-session',
+    );
+    expect(SESSION.target.sessionCommit).toMatch(/^[0-9a-f]{40}$/);
+    expect(SESSION.steps.find((s) => s.id === 'run4-fix')?.details[0]).toBe(
+      'Six of the 10 are major version bumps.',
+    );
   });
   it('keeps the real prompts', () => {
     expect(SESSION.runs.map((r) => r.prompt)).toEqual([

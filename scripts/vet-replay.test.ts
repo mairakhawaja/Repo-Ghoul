@@ -83,6 +83,9 @@ describe('buildReplay refuses data that does not match the records', () => {
     const out = buildReplay(session, broken, diffOf);
     expect(out.checkpoints.map((c) => c.health)).toEqual([16, 46, 61, 74, 90]);
     expect(out.steps.at(-1)?.title).toBe('After the visit: health 16 → 90 in four /vet prompts.');
+    expect(out.steps.at(-1)?.link?.url).toBe(
+      'https://github.com/mairakhawaja/repo-ghoul-demo/compare/5b63ee9f85ff65e8e7d52f58b97db64f73607053...vet-session',
+    );
   });
   it('stops when a recorded health disagrees with the engine', () => {
     const bad = structuredClone(session);

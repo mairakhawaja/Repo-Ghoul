@@ -23,6 +23,7 @@ export interface ReplayStep {
   code?: { file: string; before: string; after: string };
   list?: { label: string; value: string; tag?: string }[];
   health?: { from: number; to: number };
+  link?: { label: string; url: string };
   checkpoint: number;
   sources: string[];
 }
@@ -35,7 +36,9 @@ export interface VetSession {
     repo: string;
     branch: string;
     startCommit: string;
+    sessionCommit: string;
     commitUrl: string;
+    diffUrl: string;
     note: string;
   };
   runs: { n: number; prompt: string }[];

@@ -28,7 +28,7 @@ test('Next and Previous step through, and health rises on the device at each res
   page,
 }) => {
   await openReplay(page);
-  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const next = page.getByRole('button', { name: 'Next' });
   const expected = [
     '16',
@@ -65,10 +65,10 @@ test('plays by itself, Pause stops it, Play carries on, and it stops at the end'
   await openReplay(page);
   await page.clock.runFor(9100);
   await expect(counter(page)).toHaveText('Step 2 of 14');
-  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
   await page.clock.runFor(60_000);
   await expect(counter(page)).toHaveText('Step 2 of 14');
-  await page.getByRole('button', { name: 'Play' }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
   await page.clock.runFor(9100);
   await expect(counter(page)).toHaveText('Step 3 of 14');
   // React renders outside the fake clock, so move time one step at a time. Every step is up
@@ -109,7 +109,7 @@ test('a device key ends the replay and plays that scenario', async ({ page }) =>
 });
 test('axe finds no critical or serious issues with the replay open', async ({ page }) => {
   await openReplay(page);
-  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const { violations } = await new AxeBuilder({ page }).analyze();
   const bad = violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
@@ -118,7 +118,7 @@ test.describe('at 360px', () => {
   test.use({ viewport: { width: 360, height: 640 } });
   test('the replay has no horizontal overflow and 44px targets', async ({ page }) => {
     await openReplay(page);
-    await page.getByRole('button', { name: 'Pause' }).click();
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
     for (const id of [0, 9]) {
       if (id)
         for (let i = 0; i < id; i += 1) await page.getByRole('button', { name: 'Next' }).click();

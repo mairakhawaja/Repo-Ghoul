@@ -104,6 +104,13 @@ export function ReplayPanel({ session, index, playing, onPrev, onNext, onToggle,
               ))}
             </ul>
           )}
+          {step.link && (
+            <p className="replay-link">
+              <a className="tap-link" href={step.link.url}>
+                {step.link.label}
+              </a>
+            </p>
+          )}
           <p className="replay-source">Source: {step.sources.join('; ')}.</p>
         </div>
       </article>
@@ -146,8 +153,12 @@ export function ReplayPanel({ session, index, playing, onPrev, onNext, onToggle,
         </p>
       </div>
       <p className="replay-commit">
-        The Vet&apos;s fixes are on the local branch <code>{session.target.branch}</code> of{' '}
-        {session.target.repo}, starting from commit{' '}
+        The Vet&apos;s fixes are commit <code>{session.target.sessionCommit.slice(0, 7)}</code> on
+        the branch{' '}
+        <a className="tap-link" href={session.target.diffUrl}>
+          <code>{session.target.branch}</code>
+        </a>{' '}
+        of {session.target.repo}, starting from commit{' '}
         <a className="tap-link" href={session.target.commitUrl}>
           <code>{session.target.startCommit.slice(0, 7)}</code>
         </a>
