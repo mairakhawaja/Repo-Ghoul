@@ -33,7 +33,11 @@ export function ReplayPanel({ session, index, playing, onPrev, onNext, onToggle,
   const last = index >= count - 1;
   const prompt = promptOf(session, step);
   const cp = session.checkpoints[step.checkpoint];
-  const before = step.health ? session.checkpoints[step.checkpoint - 1] : undefined;
+  // Highlight what changed over the step's health change: one run for a rescan, the whole visit
+  // for the summary.
+  const from = step.health?.from;
+  const before =
+    from === undefined ? undefined : session.checkpoints.find((c) => c.health === from);
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape') onClose();
   };

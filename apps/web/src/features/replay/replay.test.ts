@@ -207,6 +207,12 @@ describe('ReplayPanel', () => {
     expect(h).toContain('Source: ');
     expect(h).toContain('aria-current="step"');
   });
+  it('highlights the stats that changed: one at a rescan, all four fixed ones in the summary', () => {
+    const changed = (index: number) => (html(index).match(/data-changed="true"/g) ?? []).length;
+    expect(changed(SESSION.steps.findIndex((s) => s.id === 'run1-scan'))).toBe(1);
+    expect(changed(SESSION.steps.length - 1)).toBe(4);
+    expect(changed(0)).toBe(0);
+  });
   it('has Previous, Pause or Play, Next and Back to chart, with the ends marked', () => {
     const first = html(0);
     expect(first).toMatch(/aria-disabled="true"[^>]*>Previous/);
