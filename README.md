@@ -40,6 +40,11 @@ Vet: the agent is `.kiro/agents/vet.json` (prompt in `vet-prompt.md`). In the Ki
 
 Hooks live in `.kiro/hooks/`: `inject-symptoms-on-prompt`, `mulch-says-line-on-prompt` and `pet-reacts-on-agent-stop` (spec 02), plus `docs-on-task-complete` and `test-related-on-save`. The two spec 02 command hooks use the `../repo-ghoul-demo` path, so edit it for your own project.
 
+## Credits
+Design and motion work used these Agent Skills, installed in `.kiro/skills/` (see `docs/kiro-journal.md`):
+- [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache 2.0). Design critique and detector.
+- [animate and review-animations](https://github.com/emilkowalski/skills) by Emil Kowalski (MIT). Motion guidance.
+- [transitions.dev](https://transitions.dev) by Jakub Antalik. The skill stays on the developer's disk and is git-ignored, because its licence forbids republishing the library. We keep only the transitions we use in our own CSS, with the transitions.dev credit comment intact.
 ## Configuration
 
 Repo Ghoul works with no configuration. To leave files out of the file-based checks (TODO notes and the image alt-text check), add `repoghoul.config.json` to the root of the project you scan:
