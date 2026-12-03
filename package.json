@@ -19,6 +19,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "scenarios": "node scripts/build-scenarios.ts",
+    "replay": "node scripts/build-vet-replay.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {

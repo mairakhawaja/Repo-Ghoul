@@ -1,0 +1,158 @@
+{
+  "$comment": "Hand transcription of the real Vet session (spec 02, task 7). Every value comes from a record named in `sources`. File and package details are NOT typed here: scripts/build-vet-replay.ts reads them from the git diff of repo-ghoul-demo and checks the counts below against it, and checks every health, mood, stage and XP value against the pet engine.",
+  "label": "Replay of a real Vet session in Kiro.",
+  "agent": ".kiro/agents/vet.json, run as /vet in the Kiro IDE chat",
+  "target": {
+    "repo": "repo-ghoul-demo",
+    "branch": "vet-demo-broken",
+    "startCommit": "5b63ee9f85ff65e8e7d52f58b97db64f73607053",
+    "note": "The Vet's changes are uncommitted on this local branch. The demo's 'healed' commit (c0e224b) was made earlier by hand and is not the Vet's work."
+  },
+  "dates": "30 Nov to 1 Dec 2026 (UTC)",
+  "startSources": [
+    "Scan of the broken commit 5b63ee9 (fixtures/scenarios/broken.json)",
+    "Kiro journal, spec 02 task 5"
+  ],
+  "runs": [
+    {
+      "n": 1,
+      "prompt": "/vet Fix the worst symptom",
+      "fixed": "tests",
+      "picked": "8 of 8 tests failing",
+      "checks": ["Tests: 8 of 8 pass"],
+      "after": {
+        "health": 46,
+        "mood": "ghoul",
+        "isGhoul": true,
+        "stage": "spore",
+        "xp": 8,
+        "stats": {
+          "tests": 100,
+          "deps": 20,
+          "lint": 0,
+          "todos": 0,
+          "recency": 100,
+          "a11y": 10
+        },
+        "scannedAt": "2026-11-30T23:13:19.492Z"
+      },
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 1",
+        "The Vet's run 1 report in Kiro",
+        "get_pet_status (repo-ghoul MCP) after the run"
+      ],
+      "fixNotes": [],
+      "scanNotes": ["Still a ghoul: Mulch only leaves the ghoul state at health 60."]
+    },
+    {
+      "n": 2,
+      "prompt": "/vet Fix the worst symptom",
+      "fixed": "lint",
+      "picked": "24 lint errors (no-unused-vars), all in src/legacy.js",
+      "expect": {
+        "removedConstants": 24
+      },
+      "checks": ["Lint: 0 errors", "Tests: 8 of 8 pass"],
+      "after": {
+        "health": 61,
+        "mood": "revived",
+        "isGhoul": false,
+        "stage": "cap",
+        "xp": 32,
+        "stats": {
+          "tests": 100,
+          "deps": 20,
+          "lint": 100,
+          "todos": 0,
+          "recency": 100,
+          "a11y": 10
+        },
+        "scannedAt": "2026-11-30T23:23:59.494Z"
+      },
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 2",
+        "The Vet's run 2 report in Kiro",
+        "get_pet_status (repo-ghoul MCP) after the run"
+      ],
+      "fixNotes": ["Nothing imported the constants. The TODO notes in the file were kept."],
+      "scanNotes": []
+    },
+    {
+      "n": 3,
+      "prompt": "/vet Fix the accessibility symptom (images without alt).",
+      "fixed": "a11y",
+      "picked": "6 images without alt text",
+      "expect": {
+        "images": 6
+      },
+      "checks": ["Tests: 8 of 8 pass"],
+      "after": {
+        "health": 74,
+        "mood": "hungry",
+        "isGhoul": false,
+        "stage": "cap",
+        "xp": 38,
+        "stats": {
+          "tests": 100,
+          "deps": 20,
+          "lint": 100,
+          "todos": 0,
+          "recency": 100,
+          "a11y": 100
+        },
+        "scannedAt": "2026-12-01T00:02:44.304Z"
+      },
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 3",
+        "The Vet's run 3 report in Kiro",
+        "get_pet_status (repo-ghoul MCP) after the run"
+      ],
+      "fixNotes": [
+        "The Vet wrote the descriptions from the SVG shapes, colours and file names, and said so."
+      ],
+      "scanNotes": [
+        "Sight 100 means the basic image check passed. It is not a full accessibility audit."
+      ]
+    },
+    {
+      "n": 4,
+      "prompt": "/vet Fix the outdated dependencies.",
+      "fixed": "deps",
+      "picked": "10 outdated packages, 2 with known vulnerabilities",
+      "expect": {
+        "packages": 10
+      },
+      "checks": ["npm audit: 0 vulnerabilities", "Tests: 8 of 8 pass", "Lint: clean"],
+      "after": {
+        "health": 90,
+        "mood": "happy",
+        "isGhoul": false,
+        "stage": "cap",
+        "xp": 50,
+        "stats": {
+          "tests": 100,
+          "deps": 100,
+          "lint": 100,
+          "todos": 0,
+          "recency": 100,
+          "a11y": 100
+        },
+        "scannedAt": "2026-12-01T00:10:17.560Z"
+      },
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 4",
+        "The Vet's run 4 report in Kiro",
+        "get_pet_status (repo-ghoul MCP) after the run"
+      ],
+      "fixNotes": ["The 2 vulnerabilities were high severity, in lodash and node-fetch."],
+      "scanNotes": [
+        "After the eslint bump one lint run failed with 'eslint: command not found'. The Vet rolled back, reinstalled and the next run passed."
+      ]
+    }
+  ],
+  "afterNotes": [
+    "Left on purpose: 27 TODO notes. Deleting comments would only game the score.",
+    "Not proven: the major package bumps in src/cli.js and src/prices.js, which have no tests."
+  ],
+  "afterSources": ["Kiro journal, spec 02 task 7, caveats and observations"]
+}

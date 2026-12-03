@@ -1,5 +1,5 @@
 import type { CommitInfo, Symptom } from '@repo-ghoul/core';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { VET_SIZE, useVetFlight, vetArt } from '../motion/VetFlight.js';
 import { buildVetPrompt, copyText } from './vet-prompt.js';
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -25,6 +25,8 @@ export function VetPanel({
   commit,
   alert = false,
   away = false,
+  onWatch,
+  focusWatch = false,
 }: {
   symptoms: readonly Symptom[];
   commit?: CommitInfo;
@@ -32,8 +34,21 @@ export function VetPanel({
   alert?: boolean;
   /** The Vet is out of its card, treating Mulch. */
   away?: boolean;
+  /** Opens the replay of the real Vet session. No button without it. */
+  onWatch?: () => void;
+  /** Put focus back on the button (the replay was just closed). */
+  focusWatch?: boolean;
 }) {
   const [copy, setCopy] = useState<CopyState>('idle');
+  const watchRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (focusWatch) watchRef.current?.focus();
+  }, [focusWatch]);
+  const watch = onWatch && (
+    <button ref={watchRef} type="button" className="btn btn--watch" onClick={onWatch}>
+      Watch the Vet&apos;s visit
+    </button>
+  );
   if (symptoms.length === 0) {
     return (
       <section className="vet vet--oncall" aria-labelledby="vet-heading">
@@ -41,6 +56,7 @@ export function VetPanel({
         <h2 id="vet-heading">Vet on call</h2>
         <p>Dr. Glow is on call.</p>
         <p className="next-step">No symptoms to treat right now.</p>
+        {watch && <p className="vet-watch">{watch}</p>}
       </section>
     );
   }
@@ -67,6 +83,7 @@ export function VetPanel({
         <button type="button" className="btn" onClick={onCopy}>
           Copy prompt
         </button>
+        {watch}
       </div>
       <p role="status" className="next-step">
         {copy === 'copied' && 'Copied.'}

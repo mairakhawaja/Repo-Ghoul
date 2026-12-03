@@ -5,20 +5,29 @@ import { useScenario } from './features/demo/useScenario.js';
 import { VetFlightProvider, VetFlyer } from './features/motion/VetFlight.js';
 import { useReducedMotion } from './features/motion/useReducedMotion.js';
 import { useStage } from './features/motion/useStage.js';
+import { SESSION } from './features/replay/session.js';
+import { useReplay } from './features/replay/useReplay.js';
 export function App() {
   const reduced = useReducedMotion();
   const { selected, status, data, select, retry } = useScenario();
   const stage = useStage({ selected, data, reduced });
+  const replay = useReplay(SESSION);
   const [breakSignal, setBreakSignal] = useState(0);
+  const closeReplay = replay.close;
+  const replayOpen = replay.open;
   const onSelect = useCallback(
     (scenario: Parameters<typeof select>[0]) => {
+      // A device key ends the replay and goes back to the demo scenarios.
+      if (replayOpen) closeReplay(false);
       if (scenario === 'broken' && selected !== 'broken') setBreakSignal((n) => n + 1);
       select(scenario);
     },
-    [select, selected],
+    [select, selected, replayOpen, closeReplay],
   );
   const showing = stage.shown;
-  const pet = showing?.pet.kind === 'checked' ? showing.pet : null;
+  const scenarioPet = showing?.pet.kind === 'checked' ? showing.pet : null;
+  // While the Vet's visit replays, the device shows the real pet state at each step.
+  const pet = replay.open ? replay.pet : scenarioPet;
   const message = !showing
     ? status === 'loading'
       ? 'Loading Mulch...'
@@ -31,6 +40,7 @@ export function App() {
         data-mood={pet ? pet.mood : 'quiet'}
         data-step={stage.step}
         data-motion={stage.motion}
+        {...(replay.open ? { 'data-replay': 'true' } : {})}
       >
         <div className="page">
           <header className="intro">
@@ -64,9 +74,30 @@ export function App() {
               selected={selected}
               onSelect={onSelect}
               breakSignal={breakSignal}
-              fx={{ hatching: stage.hatching, step: stage.step, reduced }}
+              fx={
+                replay.open
+                  ? { hatching: false, step: replay.fxStep, reduced }
+                  : { hatching: stage.hatching, step: stage.step, reduced }
+              }
+              {...(replay.open ? { badge: 'Replay' } : {})}
             />
-            <Clipboard file={showing} crossing={stage.crossing} away={stage.vetAway} />
+            <Clipboard
+              file={showing}
+              crossing={stage.crossing}
+              away={stage.vetAway}
+              replay={{
+                session: SESSION,
+                open: replay.open,
+                index: replay.index,
+                playing: replay.playing,
+                justClosed: replay.justClosed,
+                onOpen: replay.open ? () => {} : replay.openReplay,
+                onClose: () => replay.close(true),
+                onPrev: replay.prev,
+                onNext: replay.next,
+                onToggle: replay.toggle,
+              }}
+            />
           </main>
         </div>
       </div>

@@ -615,6 +615,43 @@
   }
 }
 
+/* ---------- The Vet's visit (replay) ----------
+   Each step slides in quickly (state indication: a new step). The timer bar fills at a steady
+   pace for as long as the step stays up (linear: it is a progress bar) and stops on Pause.
+   A stat that changed at a rescan flashes its highlight in. */
+.replay-step {
+  animation: replay-in 240ms var(--ease-out) both;
+}
+@keyframes replay-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.replay-timer__fill {
+  animation-name: replay-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.replay-timer__fill[data-playing='true'] {
+  animation-play-state: running;
+}
+@keyframes replay-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.replay-stats li[data-changed='true'] {
+  animation: worst-nudge 260ms var(--ease-out) both;
+}
+.lcd-badge {
+  animation: fade-in 200ms var(--ease-out) both;
+}
+
 /* ---------- Reduced motion: fewer and gentler, not zero ----------
    Movement goes: no shake, flight, drift, bob, blink, hatch, sparkles, bounce or wilt. What stays
    is what helps: a short fade where something appears, changes or is replaced, and colour. */
@@ -659,5 +696,14 @@
   }
   .lcd-line[data-said='true'] {
     animation: fade-in 200ms var(--ease-out) both;
+  }
+  .replay-step {
+    animation: fade-in 200ms var(--ease-out) both;
+  }
+  .replay-timer {
+    display: none;
+  }
+  .replay-stats li[data-changed='true'] {
+    animation: none;
   }
 }

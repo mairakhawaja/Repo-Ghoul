@@ -855,6 +855,296 @@ code {
   box-shadow: 0 0.2rem 0 var(--edge-candle);
 }
 
+/* "Watch the Vet's visit": next to Copy prompt, or under the on-call line. */
+.btn--watch {
+  background: var(--color-plum);
+  color: var(--color-candle);
+  border-color: var(--color-plum);
+  box-shadow: 0 0.2rem 0 var(--color-ember);
+}
+.vet--alert .btn--watch {
+  background: var(--color-dusk);
+  color: var(--color-candle);
+  border-color: var(--color-candle);
+  box-shadow: 0 0.2rem 0 var(--edge-candle);
+}
+.vet-watch {
+  margin: var(--space-1) 0 0;
+}
+.vet--alert .vet-actions .prompt {
+  flex-basis: 10rem;
+}
+.btn--quiet {
+  background: transparent;
+  color: var(--color-plum);
+  border-color: var(--color-brown);
+  box-shadow: none;
+}
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- The Vet's visit: replay of the real session ---------- */
+.replay {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+.replay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 0.18rem solid var(--color-plum);
+}
+.replay-head h2 {
+  margin: 0;
+  white-space: nowrap;
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+  font-weight: 900;
+}
+.replay-head h2:focus-visible {
+  outline-offset: 4px;
+}
+.replay-label {
+  justify-self: start;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  background: var(--color-plum);
+  color: var(--color-candle);
+  border-radius: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.replay-meta {
+  margin: 0;
+  color: var(--color-brown);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.replay-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.replay-track li {
+  padding: 0.1rem 0.5rem;
+  border: 0.12rem solid var(--color-brown);
+  border-radius: 1rem;
+  color: var(--color-brown);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.replay-track li[data-done='true'] {
+  border-style: dashed;
+}
+.replay-track li[aria-current='step'] {
+  background: var(--color-ember);
+  border-color: var(--color-ember);
+  color: var(--color-cream);
+}
+.replay-step {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  gap: 0 var(--space-3);
+  align-items: start;
+  min-height: 13.5rem;
+  padding: 0.7rem;
+  background: rgb(255 255 255 / 0.45);
+  border: 0.15rem solid var(--color-brown);
+  border-radius: 0.6rem;
+}
+.replay-vet {
+  width: 60px;
+  height: auto;
+  image-rendering: pixelated;
+}
+.replay-head .btn {
+  white-space: nowrap;
+}
+@media (max-width: 30rem) {
+  .replay-step {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0 var(--space-2);
+    padding: 0.55rem;
+  }
+  .replay-vet {
+    width: 40px;
+  }
+}
+.replay-body {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.replay-prompt {
+  justify-self: start;
+  margin: 0;
+  padding: 0.1rem 0.45rem;
+  background: var(--color-plum);
+  color: var(--color-cream);
+  border-radius: 0.3rem;
+  font-size: 0.78rem;
+}
+.replay-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.replay-code {
+  margin: 0;
+}
+.replay-code pre {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  background: var(--color-plum);
+  color: var(--color-cream);
+  border-radius: 0.4rem;
+  font: 0.78rem/1.5 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.replay-code .del {
+  color: var(--color-lilac);
+  text-decoration: line-through;
+}
+.replay-code .ins {
+  color: var(--color-candle);
+}
+.replay-code figcaption {
+  margin-top: 0.15rem;
+  color: var(--color-brown);
+  font: 0.72rem var(--font-mono);
+}
+.replay-list,
+.replay-details {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.replay-list {
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  column-gap: var(--space-3);
+}
+.replay-list code {
+  font-weight: 700;
+}
+.replay-tag {
+  margin-left: 0.3rem;
+  padding: 0 0.3rem;
+  background: var(--color-ember);
+  color: var(--color-cream);
+  border-radius: 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.replay-details li {
+  padding-left: 0.8rem;
+  text-indent: -0.8rem;
+}
+.replay-details li::before {
+  content: '• ';
+  color: var(--color-ember);
+}
+.replay-source {
+  margin: 0.1rem 0 0;
+  color: var(--color-brown);
+  font-size: 0.7rem;
+  font-style: italic;
+}
+.replay-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem 0.5rem;
+  margin: 0;
+  padding: 0.2rem 0;
+  list-style: none;
+  font-size: 0.78rem;
+}
+@media (min-width: 40rem) {
+  .replay-stats {
+    grid-template-columns: repeat(6, auto);
+    justify-content: space-between;
+  }
+}
+.replay-stats li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+}
+.replay-stats li[data-changed='true'] {
+  background: var(--color-ember);
+  color: var(--color-cream);
+}
+.replay-stats .stat-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.replay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.replay-count {
+  margin: 0 0 0 auto;
+  color: var(--color-brown);
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.replay-commit {
+  margin: 0;
+  color: var(--color-brown);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+.replay-timer {
+  display: block;
+  height: 0.25rem;
+  overflow: hidden;
+  background: rgb(46 26 58 / 0.14);
+  border-radius: 0.2rem;
+}
+.replay-timer__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-ember);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+/* "Replay" in the corner of the LCD, so the device is never mistaken for the live scenario. */
+.lcd-badge {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 6;
+  margin: 0;
+  padding: 0.15rem 0.45rem;
+  background: var(--color-plum);
+  color: var(--color-candle);
+  border: 0.15rem solid var(--color-candle);
+  border-radius: 0.3rem;
+  font: 400 0.55rem/1.2 var(--font-pixel);
+  text-transform: uppercase;
+}
+
 /* ---------- Fine print ---------- */
 .fine-print {
   margin-top: 0.6rem;

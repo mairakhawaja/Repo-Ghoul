@@ -12,13 +12,15 @@ interface Props {
   /** Goes up by one each time Break it is pressed. Drives the shake and the screen flicker. */
   breakSignal?: number;
   fx?: StageFx;
+  /** Shown on the screen while the Vet's visit replays. */
+  badge?: string;
 }
 /**
  * The page's hero: an original keychain virtual-pet device shaped like a chunky mushroom.
  * A keychain loop, a spotted cap, a recessed LCD with Mulch on it, and exactly three buttons.
  * Everything that is not the screen or the buttons is decoration and hidden from assistive tech.
  */
-export function Device({ pet, message, selected, onSelect, breakSignal = 0, fx }: Props) {
+export function Device({ pet, message, selected, onSelect, breakSignal = 0, fx, badge }: Props) {
   const deviceRef = useRef<HTMLElement>(null);
   const flickerRef = useRef<HTMLSpanElement>(null);
   // Feedback for Break it: the device shakes and the screen flickers. Both are WAAPI on
@@ -65,6 +67,7 @@ export function Device({ pet, message, selected, onSelect, breakSignal = 0, fx }
             pet={pet}
             {...(message === undefined ? {} : { message })}
             {...(fx ? { fx } : {})}
+            {...(badge ? { badge } : {})}
           />
           <span ref={flickerRef} className="lcd-flicker" aria-hidden="true" />
         </div>

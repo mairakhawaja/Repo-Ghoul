@@ -1,0 +1,422 @@
+{
+  "label": "Replay of a real Vet session in Kiro.",
+  "dates": "30 Nov to 1 Dec 2026 (UTC)",
+  "startAt": "2026-11-29T22:13:54-05:00",
+  "agent": ".kiro/agents/vet.json, run as /vet in the Kiro IDE chat",
+  "target": {
+    "repo": "repo-ghoul-demo",
+    "branch": "vet-demo-broken",
+    "startCommit": "5b63ee9f85ff65e8e7d52f58b97db64f73607053",
+    "note": "The Vet's changes are uncommitted on this local branch. The demo's 'healed' commit (c0e224b) was made earlier by hand and is not the Vet's work.",
+    "commitUrl": "https://github.com/mairakhawaja/repo-ghoul-demo/commit/5b63ee9f85ff65e8e7d52f58b97db64f73607053"
+  },
+  "runs": [
+    {
+      "n": 1,
+      "prompt": "/vet Fix the worst symptom"
+    },
+    {
+      "n": 2,
+      "prompt": "/vet Fix the worst symptom"
+    },
+    {
+      "n": 3,
+      "prompt": "/vet Fix the accessibility symptom (images without alt)."
+    },
+    {
+      "n": 4,
+      "prompt": "/vet Fix the outdated dependencies."
+    }
+  ],
+  "symptoms": [
+    {
+      "signal": "tests",
+      "severity": "bad",
+      "reason": "8 tests are failing out of 8.",
+      "nextStep": "Run the tests, read the first failure and fix it."
+    },
+    {
+      "signal": "lint",
+      "severity": "bad",
+      "reason": "The linter reports 24 errors and 0 warnings.",
+      "nextStep": "Run the linter and fix the errors first."
+    },
+    {
+      "signal": "todos",
+      "severity": "bad",
+      "reason": "27 TODO/FIXME/HACK notes are piling up.",
+      "nextStep": "Finish or delete the oldest ones."
+    },
+    {
+      "signal": "a11y",
+      "severity": "bad",
+      "reason": "6 accessibility problems found, 6 critical.",
+      "nextStep": "Give every image a short text description (alt=\"\"  if decorative), then rescan."
+    },
+    {
+      "signal": "deps",
+      "severity": "bad",
+      "reason": "10 packages are out of date and 2 have known vulnerabilities.",
+      "nextStep": "Run npm audit, then update the vulnerable and outdated packages one at a time."
+    }
+  ],
+  "checkpoints": [
+    {
+      "health": 16,
+      "mood": "ghoul",
+      "isGhoul": true,
+      "stage": "spore",
+      "xp": 0,
+      "stats": {
+        "tests": 0,
+        "deps": 20,
+        "lint": 0,
+        "todos": 0,
+        "recency": 100,
+        "a11y": 10
+      },
+      "open": ["tests", "lint", "todos", "a11y", "deps"]
+    },
+    {
+      "health": 46,
+      "mood": "ghoul",
+      "isGhoul": true,
+      "stage": "spore",
+      "xp": 8,
+      "stats": {
+        "tests": 100,
+        "deps": 20,
+        "lint": 0,
+        "todos": 0,
+        "recency": 100,
+        "a11y": 10
+      },
+      "open": ["lint", "todos", "a11y", "deps"],
+      "scannedAt": "2026-11-30T23:13:19.492Z"
+    },
+    {
+      "health": 61,
+      "mood": "revived",
+      "isGhoul": false,
+      "stage": "cap",
+      "xp": 32,
+      "stats": {
+        "tests": 100,
+        "deps": 20,
+        "lint": 100,
+        "todos": 0,
+        "recency": 100,
+        "a11y": 10
+      },
+      "open": ["todos", "a11y", "deps"],
+      "scannedAt": "2026-11-30T23:23:59.494Z"
+    },
+    {
+      "health": 74,
+      "mood": "hungry",
+      "isGhoul": false,
+      "stage": "cap",
+      "xp": 38,
+      "stats": {
+        "tests": 100,
+        "deps": 20,
+        "lint": 100,
+        "todos": 0,
+        "recency": 100,
+        "a11y": 100
+      },
+      "open": ["todos", "deps"],
+      "scannedAt": "2026-12-01T00:02:44.304Z"
+    },
+    {
+      "health": 90,
+      "mood": "happy",
+      "isGhoul": false,
+      "stage": "cap",
+      "xp": 50,
+      "stats": {
+        "tests": 100,
+        "deps": 100,
+        "lint": 100,
+        "todos": 0,
+        "recency": 100,
+        "a11y": 100
+      },
+      "open": ["todos"],
+      "scannedAt": "2026-12-01T00:10:17.560Z"
+    }
+  ],
+  "steps": [
+    {
+      "id": "before",
+      "run": 0,
+      "title": "Before the visit: Mulch is a ghoul at health 16.",
+      "details": [
+        "8 tests are failing out of 8.",
+        "The linter reports 24 errors and 0 warnings.",
+        "27 TODO/FIXME/HACK notes are piling up.",
+        "6 accessibility problems found, 6 critical.",
+        "10 packages are out of date and 2 have known vulnerabilities."
+      ],
+      "checkpoint": 0,
+      "sources": [
+        "Scan of the broken commit 5b63ee9 (fixtures/scenarios/broken.json)",
+        "Kiro journal, spec 02 task 5"
+      ]
+    },
+    {
+      "id": "run1-pick",
+      "run": 1,
+      "title": "Checked Mulch's symptoms and picked the worst one: 8 of 8 tests failing.",
+      "details": [],
+      "checkpoint": 0,
+      "sources": ["Kiro journal, spec 02 task 7, run 1", "The Vet's run 1 report in Kiro"]
+    },
+    {
+      "id": "run1-fix",
+      "run": 1,
+      "title": "Fixed toCents in src/money.js: it never converted dollars to cents.",
+      "details": [],
+      "checkpoint": 0,
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 1",
+        "git diff of repo-ghoul-demo (vet-demo-broken against 5b63ee9)"
+      ],
+      "code": {
+        "file": "src/money.js",
+        "before": "return Math.round(dollars);",
+        "after": "return Math.round(dollars * 100);"
+      }
+    },
+    {
+      "id": "run1-scan",
+      "run": 1,
+      "title": "Rescanned: health 16 → 46.",
+      "details": [
+        "Tests: 8 of 8 pass",
+        "Mood: still ghoul.",
+        "Still a ghoul: Mulch only leaves the ghoul state at health 60.",
+        "Scan saved 2026-11-30 23:13 UTC."
+      ],
+      "health": {
+        "from": 16,
+        "to": 46
+      },
+      "checkpoint": 1,
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 1",
+        "get_pet_status (repo-ghoul MCP) after the run"
+      ]
+    },
+    {
+      "id": "run2-pick",
+      "run": 2,
+      "title": "Picked the next worst symptom: 24 lint errors (no-unused-vars), all in src/legacy.js.",
+      "details": [],
+      "checkpoint": 1,
+      "sources": ["Kiro journal, spec 02 task 7, run 2", "The Vet's run 2 report in Kiro"]
+    },
+    {
+      "id": "run2-fix",
+      "run": 2,
+      "title": "Removed 24 unused constants from src/legacy.js (oldValue1 to oldValue24).",
+      "details": ["Nothing imported the constants. The TODO notes in the file were kept."],
+      "checkpoint": 1,
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 2",
+        "git diff of repo-ghoul-demo (vet-demo-broken against 5b63ee9)"
+      ]
+    },
+    {
+      "id": "run2-scan",
+      "run": 2,
+      "title": "Rescanned: health 46 → 61.",
+      "details": [
+        "Lint: 0 errors",
+        "Tests: 8 of 8 pass",
+        "Mood: ghoul → revived.",
+        "Scan saved 2026-11-30 23:23 UTC."
+      ],
+      "health": {
+        "from": 46,
+        "to": 61
+      },
+      "checkpoint": 2,
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 2",
+        "get_pet_status (repo-ghoul MCP) after the run"
+      ]
+    },
+    {
+      "id": "run3-pick",
+      "run": 3,
+      "title": "Took the symptom named in the prompt: 6 images without alt text.",
+      "details": [],
+      "checkpoint": 2,
+      "sources": ["Kiro journal, spec 02 task 7, run 3", "The Vet's run 3 report in Kiro"]
+    },
+    {
+      "id": "run3-fix",
+      "run": 3,
+      "title": "Added descriptions to 6 images in index.html.",
+      "details": [
+        "The Vet wrote the descriptions from the SVG shapes, colours and file names, and said so."
+      ],
+      "checkpoint": 2,
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 3",
+        "git diff of repo-ghoul-demo (vet-demo-broken against 5b63ee9)"
+      ],
+      "list": [
+        {
+          "label": "mushroom.svg",
+          "value": "Pixel-art mushroom with a coral cap, white spots and a bone-white stem"
+        },
+        {
+          "label": "lantern.svg",
+          "value": "Pixel-art lantern glowing with warm amber light"
+        },
+        {
+          "label": "moss-stone.svg",
+          "value": "Pixel-art grey stone with a patch of green moss on top"
+        },
+        {
+          "label": "fern.svg",
+          "value": "Pixel-art mint-green fern with leaves branching from one stem"
+        },
+        {
+          "label": "ghost-jar.svg",
+          "value": "Pixel-art glass jar holding a small glowing green ghost"
+        },
+        {
+          "label": "pumpkin.svg",
+          "value": "Pixel-art orange pumpkin with a carved face and a green stem"
+        }
+      ]
+    },
+    {
+      "id": "run3-scan",
+      "run": 3,
+      "title": "Rescanned: health 61 → 74.",
+      "details": [
+        "Tests: 8 of 8 pass",
+        "Mood: revived → hungry.",
+        "Sight 100 means the basic image check passed. It is not a full accessibility audit.",
+        "Scan saved 2026-12-01 00:02 UTC."
+      ],
+      "health": {
+        "from": 61,
+        "to": 74
+      },
+      "checkpoint": 3,
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 3",
+        "get_pet_status (repo-ghoul MCP) after the run"
+      ]
+    },
+    {
+      "id": "run4-pick",
+      "run": 4,
+      "title": "Took the symptom named in the prompt: 10 outdated packages, 2 with known vulnerabilities.",
+      "details": [],
+      "checkpoint": 3,
+      "sources": ["Kiro journal, spec 02 task 7, run 4", "The Vet's run 4 report in Kiro"]
+    },
+    {
+      "id": "run4-fix",
+      "run": 4,
+      "title": "Updated 10 packages in package.json and package-lock.json.",
+      "details": ["The 2 vulnerabilities were high severity, in lodash and node-fetch."],
+      "checkpoint": 3,
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 4",
+        "git diff of repo-ghoul-demo (vet-demo-broken against 5b63ee9)"
+      ],
+      "list": [
+        {
+          "label": "@eslint/js",
+          "value": "8.57.1 → 10.0.1",
+          "tag": "major"
+        },
+        {
+          "label": "chalk",
+          "value": "4.0.0 → 6.0.1",
+          "tag": "major"
+        },
+        {
+          "label": "commander",
+          "value": "5.0.0 → 15.1.0",
+          "tag": "major"
+        },
+        {
+          "label": "dayjs",
+          "value": "1.8.0 → 1.11.23"
+        },
+        {
+          "label": "eslint",
+          "value": "8.57.1 → 10.16.0",
+          "tag": "major"
+        },
+        {
+          "label": "globals",
+          "value": "13.24.0 → 17.14.0",
+          "tag": "major"
+        },
+        {
+          "label": "lodash",
+          "value": "4.17.15 → 4.18.1"
+        },
+        {
+          "label": "node-fetch",
+          "value": "2.6.0 → 3.3.2",
+          "tag": "major"
+        },
+        {
+          "label": "slugify",
+          "value": "1.4.0 → 1.6.9"
+        },
+        {
+          "label": "vitest",
+          "value": "5.1.1 → 5.1.2"
+        }
+      ]
+    },
+    {
+      "id": "run4-scan",
+      "run": 4,
+      "title": "Rescanned: health 74 → 90.",
+      "details": [
+        "npm audit: 0 vulnerabilities",
+        "Tests: 8 of 8 pass",
+        "Lint: clean",
+        "Mood: hungry → happy.",
+        "After the eslint bump one lint run failed with 'eslint: command not found'. The Vet rolled back, reinstalled and the next run passed.",
+        "Scan saved 2026-12-01 00:10 UTC."
+      ],
+      "health": {
+        "from": 74,
+        "to": 90
+      },
+      "checkpoint": 4,
+      "sources": [
+        "Kiro journal, spec 02 task 7, run 4",
+        "get_pet_status (repo-ghoul MCP) after the run"
+      ]
+    },
+    {
+      "id": "after",
+      "run": 5,
+      "title": "After the visit: health 16 → 90 in four /vet prompts.",
+      "details": [
+        "Left on purpose: 27 TODO notes. Deleting comments would only game the score.",
+        "Not proven: the major package bumps in src/cli.js and src/prices.js, which have no tests."
+      ],
+      "health": {
+        "from": 16,
+        "to": 90
+      },
+      "checkpoint": 4,
+      "sources": ["Kiro journal, spec 02 task 7, caveats and observations"]
+    }
+  ]
+}

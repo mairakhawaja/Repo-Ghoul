@@ -24,10 +24,13 @@ export function PetStage({
   pet,
   message,
   fx = NO_FX,
+  badge,
 }: {
   pet: CheckedPet | null;
   message?: string;
   fx?: StageFx;
+  /** A short label in the screen's corner, e.g. "Replay" while the Vet's visit plays. */
+  badge?: string;
 }) {
   const flight = useVetFlight();
   const filled = pet ? Math.round((pet.health / 100) * SEGMENTS) : 0;
@@ -42,6 +45,7 @@ export function PetStage({
   useEffect(() => setSaid(null), [mood]);
   return (
     <div className="lcd">
+      {badge && <p className="lcd-badge">{badge}</p>}
       <div className="lcd-hud">
         <p className="health">
           <span className="health-label">Health</span>
