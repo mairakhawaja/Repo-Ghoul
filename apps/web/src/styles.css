@@ -1,14 +1,35 @@
-/* Design tokens. Every text/background pair is checked for 4.5:1 in contrast.test.ts. */
+/*
+ * Design tokens. Every text/background pair is checked for 4.5:1 in contrast.test.ts.
+ * Palette: cozy spooky autumn. Ghoul green appears ONLY in the sick and ghoul moods
+ * (guarded by a test). Coral is Mulch's cap and nothing else.
+ */
 :root {
-  --color-night: #1e2a38;
-  --color-raised: #243241;
-  --color-bone: #f4efe6;
-  --color-muted: #b8c4d2;
-  --color-mint: #7be0ad;
+  --color-plum: #2e1a3a;
+  --color-dusk: #4a2b4f;
+  --color-pumpkin: #e8762b;
+  --color-brown: #6b4226;
+  --color-candle: #ffd166;
+  --color-cream: #f4e9d8;
   --color-coral: #ff6b6b;
   --color-ghoul: #b6ff4d;
-  --color-focus: #ffd166;
-
+  /* Text shades, derived so small text reaches 4.5:1 on its surface. */
+  --color-lilac: #cbb9d0; /* muted text on plum and dusk */
+  --color-ember: #a3410c; /* dark pumpkin: text and strokes on cream paper */
+  /* Decorative edges, never used for text. */
+  --edge-brown: #4a2c18;
+  --edge-candle: #b8862b;
+  /* Page backgrounds per mood. A glow of GLOW_ALPHA (0.22) is laid over them. */
+  --world-quiet: #2e1a3a;
+  --world-happy: #34203f;
+  --world-hungry: #301d3b;
+  --world-sick: #241f38;
+  --world-ghoul: #1c2a26;
+  --world-revived: #3b2340;
+  --glow-happy: #e8762b;
+  --glow-hungry: #d08a4a;
+  --glow-sick: #4a5f9a;
+  --glow-ghoul: #b6ff4d;
+  --glow-revived: #ffd166;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
@@ -16,23 +37,22 @@
   --space-5: 2rem;
   --radius: 0.5rem;
   --tap: 2.75rem; /* 44px minimum touch target */
-  --font-body: system-ui, sans-serif;
-  --font-pixel: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-body: 'Nunito Variable', system-ui, sans-serif;
+  --font-pixel: 'Press Start 2P', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --focus: var(--color-candle);
   color-scheme: dark;
 }
-
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--color-night);
-  color: var(--color-bone);
+  background: var(--color-plum);
+  color: var(--color-cream);
   font: 1rem/1.5 var(--font-body);
 }
-
 h1,
 h2,
 h3 {
@@ -40,151 +60,25 @@ h3 {
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-
-h1 {
-  color: var(--color-mint);
-  font-size: 1.75rem;
-}
-
 h2 {
-  font-size: 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 800;
 }
-
 p {
   margin: 0 0 var(--space-3);
 }
-
 a {
-  color: var(--color-mint);
+  color: var(--color-ember);
   overflow-wrap: anywhere;
 }
-
 code {
-  font-family: var(--font-pixel);
+  font-family: var(--font-mono);
   overflow-wrap: anywhere;
 }
-
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
-
-/* Base layout: one column from 360px, two columns from 640px. Children may shrink. */
-.page {
-  max-width: 56rem;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-3);
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-}
-
-.layout > * {
-  min-width: 0;
-}
-
-@media (min-width: 40rem) {
-  .layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.card {
-  background: var(--color-raised);
-  border-radius: var(--radius);
-  padding: var(--space-3);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--tap);
-  min-height: var(--tap);
-  padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-mint);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--color-mint);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn[aria-pressed='true'] {
-  background: var(--color-mint);
-  color: var(--color-night);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* Sprite: sized in whole multiples of the 24px grid so pixels stay sharp. */
-.sprite {
-  display: block;
-  width: min(100%, 15rem);
-  height: auto;
-  aspect-ratio: 1;
-  image-rendering: pixelated;
-}
-
-@keyframes sprite-bounce {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4%);
-  }
-}
-
-@keyframes sprite-glow {
-  0% {
-    filter: drop-shadow(0 0 0 var(--color-ghoul));
-  }
-  50% {
-    filter: drop-shadow(0 0 0.5rem var(--color-ghoul));
-  }
-}
-
-@keyframes sprite-pop {
-  0% {
-    transform: scale(0.8);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-.sprite--happy {
-  animation: sprite-bounce 0.8s steps(2, jump-none) infinite;
-}
-
-.sprite--hungry {
-  animation: sprite-bounce 2s steps(2, jump-none) infinite;
-}
-
-.sprite--sick {
-  animation: sprite-bounce 3s steps(2, jump-none) infinite;
-}
-
-.sprite--ghoul {
-  animation: sprite-glow 1.6s steps(2, jump-none) infinite;
-}
-
-.sprite--revived {
-  animation: sprite-pop 0.8s steps(3, jump-none) 1;
-}
-
-/* Pet display */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -195,131 +89,876 @@ code {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-.pet-stage {
-  align-self: start;
-  display: grid;
-  gap: var(--space-3);
-  justify-items: center;
-  text-align: center;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-.pet-stage > * {
-  min-width: 0;
-  margin: 0;
+/* ---------- Mood theming: the whole page reacts ---------- */
+.world {
+  --bg: var(--world-quiet);
+  --glow: var(--color-dusk);
+  --screen-tint: transparent;
+  --shade: transparent;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      ellipse 55% 60% at 28% 45%,
+      color-mix(in srgb, var(--glow) 22%, transparent),
+      transparent 72%
+    ),
+    var(--bg);
+  color: var(--color-cream);
+}
+/* Healthy: warm, cozy lighting. */
+.world[data-mood='happy'] {
+  --bg: var(--world-happy);
+  --glow: var(--glow-happy);
+  --screen-tint: rgb(255 200 120 / 0.12);
+}
+.world[data-mood='hungry'] {
+  --bg: var(--world-hungry);
+  --glow: var(--glow-hungry);
+  --screen-tint: rgb(255 230 200 / 0.16);
+  --shade: rgb(40 20 60 / 0.08);
+}
+/* Sick: colours cool and dim, the worst stats glow ghoul green. */
+.world[data-mood='sick'] {
+  --bg: var(--world-sick);
+  --glow: var(--glow-sick);
+  --screen-tint: rgb(60 85 150 / 0.34);
+  --shade: rgb(40 50 110 / 0.24);
+}
+/* Ghoul: the screen takes on a ghoul-green tint. */
+.world[data-mood='ghoul'] {
+  --bg: var(--world-ghoul);
+  --glow: var(--glow-ghoul);
+  --screen-tint: color-mix(in srgb, var(--color-ghoul) 24%, transparent);
+  --shade: rgb(15 45 20 / 0.34);
+}
+/* Revived: warm candlelight returns. */
+.world[data-mood='revived'] {
+  --bg: var(--world-revived);
+  --glow: var(--glow-revived);
+  --screen-tint: rgb(255 209 102 / 0.2);
+  --shade: rgb(255 209 102 / 0.16);
 }
 
-.pet-line {
-  font-size: 1.125rem;
+/* ---------- Page layout ---------- */
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-5);
 }
-
-.health {
-  width: 100%;
+.intro {
+  max-width: 44rem;
+  margin: 0 0 var(--space-4);
 }
-
-.health-label {
+.intro h1 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-candle);
+  font: 400 clamp(1.15rem, 5.4vw, 1.75rem) / 1.2 var(--font-pixel);
+  text-shadow: 0.2rem 0.2rem 0 var(--edge-brown);
+}
+.tagline {
   margin: 0 0 var(--space-1);
+  font-size: 1.1rem;
+  font-weight: 800;
 }
-
-.bar {
-  display: block;
-  width: 100%;
-  height: 0.75rem;
-  background: var(--color-night);
-  border: 2px solid var(--color-muted);
-  border-radius: var(--radius);
-  overflow: hidden;
+.pitch {
+  margin: 0 0 var(--space-1);
+  font-size: 0.95rem;
 }
-
-.bar-fill {
-  display: block;
-  height: 100%;
-  background: var(--color-mint);
-}
-
-.stats {
-  list-style: none;
+.hint {
   margin: 0;
-  padding: 0;
+  color: var(--color-candle);
+  font-weight: 800;
+}
+.stage {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
 }
-
-.stats li {
-  display: grid;
-  gap: var(--space-1);
-  overflow-wrap: anywhere;
-}
-
-.stat-value {
-  color: var(--color-muted);
-}
-
-/* Symptoms */
-.symptoms {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-3);
-}
-
-.symptoms li {
-  overflow-wrap: anywhere;
-}
-
-.symptoms p {
-  margin: 0;
-}
-
-.next-step {
-  color: var(--color-muted);
-}
-
-/* Demo controls */
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.provenance {
-  color: var(--color-muted);
-  overflow-wrap: anywhere;
-}
-
-.notice {
-  border: 2px solid var(--color-coral);
-  border-radius: var(--radius);
-  padding: var(--space-3);
-}
-
-.stack {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.stack > * {
+.stage > * {
   min-width: 0;
 }
-
-/* Vet panel */
-.prompt {
-  margin: 0 0 var(--space-3);
+.notice {
+  --focus: var(--color-plum);
+  margin-bottom: var(--space-4);
   padding: var(--space-3);
-  background: var(--color-night);
+  background: var(--color-cream);
+  color: var(--color-plum);
+  border: 0.2rem solid var(--color-ember);
   border-radius: var(--radius);
-  font: 0.875rem/1.5 var(--font-pixel);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 20rem;
-  overflow: auto;
 }
-
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 0.15rem solid var(--color-ember);
+  border-radius: var(--radius);
+  background: var(--color-pumpkin);
+  color: var(--color-plum);
+  font: inherit;
+  font-weight: 800;
+  box-shadow: 0 0.2rem 0 var(--color-ember);
+  cursor: pointer;
+}
+.btn:active {
+  transform: translateY(0.15rem);
+  box-shadow: 0 0.05rem 0 var(--color-ember);
+}
 /* Links that are controls get a 44px touch target even inside a sentence. */
 .tap-link {
   display: inline-flex;
   align-items: center;
   min-width: var(--tap);
   min-height: var(--tap);
+}
+
+/* ---------- The device ---------- */
+.device {
+  --focus: var(--color-plum);
+  /* Scene height follows the viewport so the whole page fits one screen on a desktop. */
+  --scene-h: clamp(15rem, 82vw, 21rem);
+  width: min(100%, 28rem);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.keychain {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 3.6rem;
+  margin-bottom: -1.2rem;
+}
+.keychain-ring {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0.35rem solid var(--color-candle);
+  border-radius: 50%;
+  box-shadow:
+    0 0.15rem 0 var(--edge-candle),
+    inset 0 0.1rem 0 var(--edge-candle);
+}
+.keychain-link {
+  width: 0.8rem;
+  height: 1.2rem;
+  margin-top: -0.35rem;
+  border: 0.22rem solid var(--color-candle);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.12rem 0 var(--edge-candle);
+}
+.keychain-link--turned {
+  width: 1.1rem;
+  height: 0.8rem;
+  margin-top: -0.3rem;
+}
+/* The cap overhangs the body: that is what makes the silhouette a mushroom, not an egg. */
+.device-cap {
+  position: relative;
+  z-index: 2;
+  height: 5.2rem;
+  border-radius: 50% 50% 1.1rem 1.1rem / 95% 95% 1.1rem 1.1rem;
+  background:
+    radial-gradient(circle 0.95rem at 15% 66%, var(--color-cream) 96%, transparent 100%),
+    radial-gradient(circle 0.6rem at 29% 30%, var(--color-cream) 96%, transparent 100%),
+    radial-gradient(circle 1.15rem at 51% 54%, var(--color-cream) 96%, transparent 100%),
+    radial-gradient(circle 0.55rem at 70% 26%, var(--color-cream) 96%, transparent 100%),
+    radial-gradient(circle 0.85rem at 86% 64%, var(--color-cream) 96%, transparent 100%),
+    linear-gradient(var(--shade), var(--shade)),
+    linear-gradient(to bottom, #8a5530, var(--color-brown) 72%);
+  box-shadow:
+    inset 0 0.4rem 0 rgb(255 255 255 / 0.14),
+    0 0.4rem 0 var(--edge-brown);
+}
+.device-body {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  margin: -1.2rem auto 0;
+  padding: 1.9rem 1rem 1.3rem;
+  background: linear-gradient(var(--shade), var(--shade)), var(--color-cream);
+  border: 0.3rem solid var(--color-brown);
+  border-top: 0;
+  border-radius: 0 0 2.4rem 2.4rem;
+  box-shadow:
+    0 0.45rem 0 var(--edge-brown),
+    0 1.2rem 1.6rem rgb(0 0 0 / 0.45);
+}
+/* The recess the screen sits in. */
+.bezel {
+  padding: 0.55rem;
+  background: var(--color-dusk);
+  border-radius: 1.1rem;
+  box-shadow:
+    inset 0 0.3rem 0.1rem rgb(0 0 0 / 0.55),
+    0 0.15rem 0 rgb(255 255 255 / 0.75);
+}
+.lcd {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-plum);
+  border-radius: 0.6rem;
+  box-shadow:
+    inset 0 0 1.4rem rgb(255 209 102 / 0.28),
+    inset 0 0 0 0.12rem rgb(0 0 0 / 0.6);
+}
+/* Dot-matrix grid and faint scanlines over the whole screen. Kept light so text stays readable. */
+.lcd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(20 8 28 / 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 8 28 / 0.1) 1px, transparent 1px),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 4px);
+  background-size:
+    3px 3px,
+    3px 3px,
+    100% 4px;
+}
+.lcd-scene {
+  position: relative;
+  height: var(--scene-h);
+  container-type: size;
+  overflow: hidden;
+  background-color: var(--color-plum);
+  background-image:
+    url('./assets/scene/ground.webp'), url('./assets/scene/trees.webp'),
+    url('./assets/scene/sky.webp');
+  background-size:
+    100% auto,
+    100% auto,
+    cover;
+  background-position:
+    center bottom,
+    center bottom,
+    78% center;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+/* The mood tint sits under Mulch, so Mulch keeps his own colours. */
+.lcd-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--screen-tint);
+}
+.lcd-hud {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 4;
+  padding: 0.3rem 0.6rem 0.45rem;
+  background: var(--color-plum);
+  border: 0.15rem solid var(--color-candle);
+  border-radius: 0.4rem;
+}
+.health {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin: 0 0 0.25rem;
+  color: var(--color-candle);
+  line-height: 1;
+}
+.health-label {
+  margin-right: 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.health-number {
+  font-size: 2.4rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.health-max {
+  color: var(--color-lilac);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.seg-bar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.12rem;
+}
+.seg {
+  height: 0.5rem;
+  background: var(--color-dusk);
+}
+.seg[data-on='true'] {
+  background: var(--color-candle);
+}
+.lcd-line {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  background: var(--color-plum);
+  color: var(--color-cream);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  border-top: 0.15rem solid var(--color-dusk);
+}
+/* Mulch stands on the ground path. Size is a whole multiple of the 24px grid so pixels stay sharp. */
+.lcd-scene .sprite {
+  --sprite: min(86cqw, 92cqh);
+  position: absolute;
+  z-index: 2;
+  width: var(--sprite);
+  left: calc(50% - var(--sprite) / 2);
+  bottom: calc(4.2cqw - var(--sprite) / 24);
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+  image-rendering: pixelated;
+}
+@supports (width: round(down, 100px, 24px)) {
+  .lcd-scene .sprite {
+    --sprite: round(down, min(86cqw, 92cqh), 24px);
+  }
+}
+/* The keys: three chunky physical buttons with a pressed-down state. */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+}
+.key {
+  --face: var(--color-pumpkin);
+  --edge: var(--color-ember);
+  --ink: var(--color-plum);
+  appearance: none;
+  min-width: var(--tap);
+  min-height: 3.4rem;
+  padding: 0.4rem 0.15rem;
+  background: var(--face);
+  color: var(--ink);
+  border: 0.15rem solid var(--edge);
+  border-radius: 1.2rem;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.5rem, 2.3vw, 0.66rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 0.4rem 0 var(--edge),
+    0 0.55rem 0 rgb(0 0 0 / 0.28),
+    inset 0 0.18rem 0 rgb(255 255 255 / 0.4);
+}
+.key--heal {
+  --face: var(--color-candle);
+  --edge: var(--edge-candle);
+}
+.key--reset {
+  --face: var(--color-brown);
+  --edge: var(--edge-brown);
+  --ink: var(--color-cream);
+}
+.key:active,
+.key[aria-pressed='true'] {
+  transform: translateY(0.35rem);
+  box-shadow:
+    0 0.05rem 0 var(--edge),
+    inset 0 0.25rem 0.4rem rgb(0 0 0 / 0.35);
+}
+
+/* ---------- The vet's clipboard ---------- */
+.clipboard {
+  --focus: var(--color-plum);
+  position: relative;
+  padding: 1.9rem 0.8rem 0.75rem;
+  background:
+    linear-gradient(var(--shade), var(--shade)),
+    repeating-linear-gradient(95deg, #7a4d2c 0 0.5rem, var(--color-brown) 0.5rem 1.1rem);
+  border: 0.25rem solid var(--edge-brown);
+  border-radius: 1rem;
+  box-shadow:
+    0 0.45rem 0 var(--edge-brown),
+    0 1.2rem 1.6rem rgb(0 0 0 / 0.4);
+}
+.clip {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  z-index: 2;
+  width: 7rem;
+  height: 1.9rem;
+  transform: translateX(-50%);
+  background: linear-gradient(#ece3d3, #a99c86);
+  border: 0.2rem solid #5a5348;
+  border-radius: 0.45rem;
+}
+.clip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.35rem;
+  width: 1.4rem;
+  height: 0.55rem;
+  transform: translateX(-50%);
+  background: var(--color-brown);
+  border-radius: 0.3rem;
+}
+.paper {
+  position: relative;
+  padding: 0.8rem 1rem 0.5rem;
+  background-color: var(--color-cream);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 1.65rem,
+    rgb(74 43 79 / 0.1) 1.65rem calc(1.65rem + 1px)
+  );
+  color: var(--color-plum);
+  border-radius: 0.3rem;
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 0.18rem solid var(--color-plum);
+}
+.chart-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+  font-weight: 900;
+  white-space: nowrap;
+}
+.stamp {
+  margin: 0;
+  padding: 0.1rem 0.6rem;
+  color: var(--color-ember);
+  border: 0.22rem solid var(--color-ember);
+  border-radius: 0.3rem;
+  background: rgb(244 233 216 / 0.9);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+}
+.patient {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+.field {
+  display: grid;
+  margin: 0;
+  line-height: 1.2;
+}
+.field-label {
+  color: var(--color-brown);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.field-value {
+  font-size: 1rem;
+  font-weight: 800;
+}
+.chart-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+}
+.chart-grid > * {
+  min-width: 0;
+}
+/* On a phone the left column dissolves: stats, then symptoms, then the Vet. */
+.chart-left,
+.chart-right {
+  display: contents;
+}
+.stats-block {
+  order: 1;
+}
+.findings {
+  order: 2;
+}
+.vet {
+  order: 3;
+}
+.chart-right .fine-print {
+  order: 4;
+}
+.paper h2 {
+  color: var(--color-plum);
+}
+.stats-block h2,
+.findings h2 {
+  padding-bottom: 0.15rem;
+  border-bottom: 0.12rem dashed var(--color-brown);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.stats,
+.symptoms {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.1rem;
+  padding: 0.15rem 0.4rem;
+  border: 0.12rem solid transparent;
+  border-radius: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.stat-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentcolor;
+}
+.stat-name {
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+.stat-value {
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.stat-value--unknown {
+  grid-column: 2 / -1;
+  font-weight: 600;
+  text-align: left;
+}
+.mini-bar {
+  grid-column: 1 / -1;
+  height: 0.25rem;
+  overflow: hidden;
+  background: rgb(46 26 58 / 0.16);
+  border-radius: 0.2rem;
+}
+.mini-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-ember);
+}
+/* The worst stat stands out in every mood, in words as well as colour. */
+.stat-row[data-worst='true'] {
+  border-color: var(--color-ember);
+  background: rgb(232 118 43 / 0.14);
+}
+.worst-tag {
+  margin-right: 0.3rem;
+  padding: 0.05rem 0.35rem;
+  background: var(--color-ember);
+  color: var(--color-cream);
+  border-radius: 0.25rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* Sick and ghoul: the low stats glow ghoul green. */
+.world[data-mood='sick'] .stat-row[data-low='true'],
+.world[data-mood='ghoul'] .stat-row[data-low='true'] {
+  background: var(--color-plum);
+  color: var(--color-cream);
+  border-color: var(--color-ghoul);
+  box-shadow: 0 0 0.7rem color-mix(in srgb, var(--color-ghoul) 60%, transparent);
+}
+.world[data-mood='sick'] .stat-row[data-low='true'] .stat-icon,
+.world[data-mood='sick'] .stat-row[data-low='true'] .stat-value,
+.world[data-mood='ghoul'] .stat-row[data-low='true'] .stat-icon,
+.world[data-mood='ghoul'] .stat-row[data-low='true'] .stat-value {
+  color: var(--color-ghoul);
+}
+.world[data-mood='sick'] .stat-row[data-low='true'] .mini-bar,
+.world[data-mood='ghoul'] .stat-row[data-low='true'] .mini-bar {
+  background: rgb(255 255 255 / 0.18);
+}
+.world[data-mood='sick'] .stat-row[data-low='true'] .mini-fill,
+.world[data-mood='ghoul'] .stat-row[data-low='true'] .mini-fill {
+  background: var(--color-ghoul);
+}
+.world[data-mood='sick'] .stat-row[data-low='true'] .worst-tag,
+.world[data-mood='ghoul'] .stat-row[data-low='true'] .worst-tag {
+  background: var(--color-ghoul);
+  color: var(--color-plum);
+}
+.symptoms li {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.symptoms p {
+  margin: 0;
+}
+.next-step {
+  color: var(--color-brown);
+}
+.findings p {
+  font-size: 0.85rem;
+}
+
+/* ---------- Fix with the Vet ---------- */
+.vet {
+  padding-top: var(--space-2);
+  border-top: 0.15rem dashed var(--color-brown);
+}
+.vet p {
+  font-size: 0.85rem;
+}
+.vet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+.vet-actions .prompt {
+  flex: 1 1 14rem;
+}
+.prompt {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-plum);
+  color: var(--color-cream);
+  border-radius: var(--radius);
+  font: 0.75rem/1.45 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 3rem;
+  overflow: auto;
+}
+.vet .next-step {
+  margin: var(--space-1) 0 0;
+}
+/* Sick or ghoul: the Vet panel is the loudest thing on the chart. */
+.vet--alert {
+  --focus: var(--color-candle);
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: start;
+  padding: 0.75rem;
+  background: var(--color-plum);
+  color: var(--color-cream);
+  border: 0.25rem solid var(--color-pumpkin);
+  border-radius: 0.6rem;
+  box-shadow: 0.3rem 0.3rem 0 var(--color-ember);
+}
+.vet--alert h2 {
+  grid-column: 2;
+  margin-bottom: var(--space-1);
+  color: var(--color-candle);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+.vet--alert > p:first-of-type {
+  grid-column: 2;
+  margin-bottom: var(--space-2);
+  line-height: 1.35;
+}
+.vet--alert > .vet-actions,
+.vet--alert > .next-step {
+  grid-column: 1 / -1;
+}
+.vet--alert .prompt {
+  background: var(--color-dusk);
+}
+.vet--alert .next-step {
+  color: var(--color-lilac);
+}
+.vet--alert .btn {
+  background: var(--color-candle);
+  border-color: var(--edge-candle);
+  box-shadow: 0 0.2rem 0 var(--edge-candle);
+}
+.vet-bee {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 4.5rem;
+  height: 4.5rem;
+  image-rendering: pixelated;
+}
+
+/* ---------- Fine print ---------- */
+.fine-print {
+  margin-top: 0.6rem;
+  padding-top: var(--space-2);
+  border-top: 0.1rem solid rgb(107 66 38 / 0.5);
+  color: var(--color-brown);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+.fine-print p {
+  margin: 0 0 0.1rem;
+}
+.fine-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.35rem;
+}
+.waiting {
+  margin: 0;
+}
+
+/* ---------- Sprite: Mulch ---------- */
+.sprite {
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+@keyframes sprite-bounce {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4%);
+  }
+}
+@keyframes sprite-glow {
+  0% {
+    filter: drop-shadow(0 0 0 var(--color-ghoul));
+  }
+  50% {
+    filter: drop-shadow(0 0 0.5rem var(--color-ghoul));
+  }
+}
+@keyframes sprite-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+.sprite--happy {
+  animation: sprite-bounce 0.8s steps(2, jump-none) infinite;
+}
+.sprite--hungry {
+  animation: sprite-bounce 2s steps(2, jump-none) infinite;
+}
+.sprite--sick {
+  animation: sprite-bounce 3s steps(2, jump-none) infinite;
+}
+.sprite--ghoul {
+  animation: sprite-glow 1.6s steps(2, jump-none) infinite;
+}
+.sprite--revived {
+  animation: sprite-pop 0.8s steps(3, jump-none) 1;
+}
+
+/* ---------- Wide screens: device left, clipboard right, no scrolling ---------- */
+@media (min-width: 40rem) {
+  .device-body {
+    padding-inline: 1.2rem;
+  }
+}
+@media (min-width: 64rem) {
+  .stage {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+  .page {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-4);
+    max-width: none;
+    margin-bottom: 0.6rem;
+  }
+  .intro-title .tagline {
+    margin: 0;
+  }
+  .intro-copy {
+    max-width: 38rem;
+    padding-bottom: 0.1rem;
+  }
+  .pitch {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  .hint {
+    font-size: 0.9rem;
+  }
+  .device {
+    --scene-h: clamp(13rem, calc(100dvh - 27.5rem), 28rem);
+    margin: 0;
+  }
+  /* The board is as tall as the device, so a short chart still reads as a full clipboard. */
+  .clipboard {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .paper {
+    flex: 1;
+  }
+  .chart-head {
+    flex-wrap: nowrap;
+    margin-bottom: var(--space-2);
+  }
+  .patient {
+    flex: 0 1 auto;
+    gap: var(--space-2) var(--space-4);
+    margin-left: auto;
+  }
+  .chart-grid {
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+    gap: var(--space-2) var(--space-4);
+    align-items: start;
+  }
+  .chart-left,
+  .chart-right {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+}
+@media (max-width: 24rem) {
+  .device-body {
+    width: 94%;
+    padding-inline: 0.7rem;
+  }
+  .paper {
+    padding-inline: 0.75rem;
+  }
 }

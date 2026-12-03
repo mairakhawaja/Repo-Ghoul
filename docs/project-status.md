@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-02 (spec 01 done, MVP live; spec 02 done: MCP server, Vet agent and three hooks built, task 11 cut)
+Last updated: 2026-12-02 (spec 01 done, MVP live; spec 02 done: MCP server, Vet agent and three hooks built, task 11 cut; redesign step 2 built locally, not yet deployed)
 
 ## Snapshot
 - Hackathon: Kiroween 2026, category Resurrection. Deadline Fri 2026-12-04, 2:00 pm PT. Target submit: Dec 4 by 10:00 am PT (Dec 3 evening if possible).

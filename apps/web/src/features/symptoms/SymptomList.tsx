@@ -14,7 +14,7 @@ export function sortWorstFirst(symptoms: readonly Symptom[]): Symptom[] {
 /** Each symptom in plain language with a next step. Severity is written as a word. */
 export function SymptomList({ symptoms }: { symptoms: readonly Symptom[] }) {
   return (
-    <section className="card" aria-labelledby="symptoms-heading">
+    <section className="findings" aria-labelledby="symptoms-heading">
       <h2 id="symptoms-heading">Symptoms</h2>
       {symptoms.length === 0 ? (
         <p>No symptoms. Mulch feels fine.</p>

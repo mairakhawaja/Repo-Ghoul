@@ -3,3 +3,4 @@ dist
 .vercel
 coverage
 package-lock.json
+.kiro/skills

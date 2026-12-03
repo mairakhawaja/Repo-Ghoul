@@ -1,24 +1,31 @@
-import { DemoControls } from './features/demo/DemoControls.js';
-import { ProvenanceNote } from './features/demo/ProvenanceNote.js';
+import { Clipboard } from './features/clipboard/Clipboard.js';
+import { Device } from './features/device/Device.js';
 import { useScenario } from './features/demo/useScenario.js';
-import { PetStage } from './features/pet/PetStage.js';
-import { StatList } from './features/pet/StatList.js';
-import { SymptomList } from './features/symptoms/SymptomList.js';
-import { VetPanel } from './features/symptoms/VetPanel.js';
-import { UncheckedPanel } from './features/symptoms/UncheckedPanel.js';
-
 export function App() {
   const { selected, status, data, select, retry } = useScenario();
   const showing = data && (status !== 'loading' || data.scenario === selected) ? data : null;
+  const pet = showing?.pet.kind === 'checked' ? showing.pet : null;
+  const message = !showing
+    ? status === 'loading'
+      ? 'Loading Mulch...'
+      : 'No signal.'
+    : 'Mulch could not check this project.';
   return (
-    <div className="page">
-      <header>
-        <h1>Repo Ghoul</h1>
-        <p>A pet that lives in your repo and shows its real health.</p>
-      </header>
-      <main className="stack">
-        <DemoControls selected={selected} onSelect={select} />
-        {status === 'loading' && !showing && <p role="status">Loading Mulch...</p>}
+    <div className="world" data-mood={pet ? pet.mood : 'quiet'}>
+      <div className="page">
+        <header className="intro">
+          <div className="intro-title">
+            <h1>Repo Ghoul</h1>
+            <p className="tagline">The 90s keychain pet, resurrected for your codebase.</p>
+          </div>
+          <div className="intro-copy">
+            <p className="pitch">
+              95.9% of top websites have accessibility errors, and most code quietly rots. Mulch
+              makes neglect impossible to ignore.
+            </p>
+            <p className="hint">Try it: press Break, then Heal.</p>
+          </div>
+        </header>
         {status === 'error' && (
           <div role="alert" className="notice">
             <p>
@@ -30,24 +37,11 @@ export function App() {
             </button>
           </div>
         )}
-        {showing && (
-          <>
-            <ProvenanceNote file={showing} />
-            {showing.pet.kind === 'checked' ? (
-              <div className="layout">
-                <PetStage pet={showing.pet} />
-                <div className="stack">
-                  <StatList pet={showing.pet} />
-                  <SymptomList symptoms={showing.pet.symptoms} />
-                  <VetPanel symptoms={showing.pet.symptoms} commit={showing.commit} />
-                </div>
-              </div>
-            ) : (
-              <UncheckedPanel pet={showing.pet} />
-            )}
-          </>
-        )}
-      </main>
+        <main className="stage">
+          <Device pet={pet} {...(pet ? {} : { message })} selected={selected} onSelect={select} />
+          <Clipboard file={showing} />
+        </main>
+      </div>
     </div>
   );
 }

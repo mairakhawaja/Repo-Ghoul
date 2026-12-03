@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { moodAnnouncement, mulchLine } from './mulch-line.js';
+import { PatientCard } from './PatientCard.js';
 import { PetStage } from './PetStage.js';
 import { StatList } from './StatList.js';
 
@@ -53,23 +54,46 @@ describe('mulchLine', () => {
   });
 });
 
-describe('PetStage', () => {
+describe('PetStage (the LCD)', () => {
   const html = renderToStaticMarkup(createElement(PetStage, { pet: pet() }));
-  it('shows mood, stage, health and the line as text', () => {
-    expect(html).toContain('Mood: <strong>sick</strong>');
-    expect(html).toContain('Stage: Sprout');
-    expect(html).toContain('<strong>42/100</strong>');
+  it('shows health as a big number and the line as text', () => {
+    expect(html).toContain('<strong class="health-number">42</strong>');
+    expect(html).toContain('<span class="health-max">/100</span>');
     expect(html).toContain('3 tests are failing. I feel funny.');
   });
   it('has a live region that announces the mood', () => {
     expect(html).toContain('role="status"');
     expect(html).toContain(moodAnnouncement(pet()));
   });
-  it('marks the decorative health bar as hidden from screen readers', () => {
-    expect(html).toContain('class="bar" aria-hidden="true"');
+  it('marks the decorative health segments as hidden from screen readers', () => {
+    expect(html).toContain('class="seg-bar" aria-hidden="true"');
+  });
+  it('lights the segments in proportion to health', () => {
+    expect((html.match(/data-on="true"/g) ?? []).length).toBe(4);
+  });
+  it('shows the message and an empty meadow when there is no pet', () => {
+    const empty = renderToStaticMarkup(
+      createElement(PetStage, { pet: null, message: 'Loading Mulch...' }),
+    );
+    expect(empty).toContain('Loading Mulch...');
+    expect(empty).not.toContain('class="sprite');
   });
 });
-
+describe('PatientCard', () => {
+  const html = renderToStaticMarkup(createElement(PatientCard, { pet: pet() }));
+  it('labels life stage, mood and XP like a virtual pet, with the mood in one strong tag', () => {
+    expect(html).toContain('Life stage');
+    expect(html).toContain('Sprout · 12 XP');
+    expect(html).toContain('<strong>sick</strong>');
+    expect((html.match(/<strong/g) ?? []).length).toBe(1);
+  });
+  it('notes a ghoul that is no longer in the ghoul mood', () => {
+    const h = renderToStaticMarkup(
+      createElement(PatientCard, { pet: pet({ mood: 'revived', isGhoul: true }) }),
+    );
+    expect(h).toContain('<strong>revived</strong> (ghoul)');
+  });
+});
 describe('StatList', () => {
   const html = renderToStaticMarkup(createElement(StatList, { pet: pet() }));
   it('lists every stat with its number or the reason it was not checked', () => {
@@ -77,5 +101,14 @@ describe('StatList', () => {
     expect(html).toContain('20/100');
     expect(html).toContain('not checked: no ESLint config found');
     expect((html.match(/<li/g) ?? []).length).toBe(6);
+  });
+  it('tags the worst stat in words and flags low stats', () => {
+    expect((html.match(/worst-tag/g) ?? []).length).toBe(1);
+    expect(html).toMatch(/data-worst="true"[^>]*>.*?Heart \(tests\)/);
+    expect(html).toContain('data-low="true"');
+  });
+  it('hides the pixel icons and the bars from screen readers', () => {
+    expect(html).toContain('class="stat-icon"');
+    expect(html).toContain('aria-hidden="true"');
   });
 });
