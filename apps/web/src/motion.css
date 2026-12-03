@@ -1,0 +1,663 @@
+/*
+ * Motion. Built with the animate skill (Emil Kowalski's rules): every animation has one named
+ * purpose, uses transform and opacity, strong ease-out for entrances and feedback, ease-in-out for
+ * movement across the screen, and never ease-in or `transition: all`. Anything over 300ms is a rare
+ * signature moment (hatch, break, heal) and says so. Reduced motion is at the end of this file:
+ * movement becomes a short fade, or nothing.
+ */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- State indication: the whole page changes mood ----------
+   The page colours are registered, so the shift between moods is a 450ms colour fade (not a
+   jump). Once per Break, Heal or Reset. */
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2e1a3a;
+}
+@property --glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4a2b4f;
+}
+@property --screen-tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --shade {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+.world {
+  transition:
+    --bg 450ms var(--ease-out),
+    --glow 450ms var(--ease-out),
+    --screen-tint 450ms var(--ease-out),
+    --shade 450ms var(--ease-out);
+}
+/* Reset: a quick, calm fade back to healthy (feedback, and no jarring change). */
+.world[data-step='reset'] .stage,
+.world[data-step='fade'] .stage {
+  animation: calm-in 250ms var(--ease-out) both;
+}
+@keyframes calm-in {
+  from {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Feedback: the keys press down (80ms) and release (160ms). ---------- */
+.key {
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+/* Asymmetric: the key goes down fast, under the finger (80ms), and comes back a little slower. */
+.key:active,
+.key[aria-pressed='true'] {
+  transition-duration: 80ms;
+}
+.key:focus-visible {
+  outline-offset: 4px;
+}
+.lcd-flicker {
+  position: absolute;
+  inset: 0.55rem;
+  z-index: 6;
+  background: var(--color-plum);
+  border-radius: 0.6rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- The scene: parallax layers, drifting spores ----------
+   Spatial depth. Three layers drift by a few pixels at different speeds, so the scene feels deep.
+   Constant, slow motion: ease-in-out back and forth, transform only. */
+.scene-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4%;
+  right: -4%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+.scene-layer--sky {
+  background-image: url('./assets/scene/sky.webp');
+  background-size: cover;
+  background-position: 78% center;
+  animation: drift-sky 44s var(--ease-in-out) infinite alternate;
+}
+.scene-layer--trees {
+  background-image: url('./assets/scene/trees.webp');
+  background-size: 100% auto;
+  background-position: center bottom;
+  animation: drift-trees 30s var(--ease-in-out) infinite alternate;
+}
+.scene-layer--ground {
+  background-image: url('./assets/scene/ground.webp');
+  background-size: 100% auto;
+  background-position: center bottom;
+  animation: drift-ground 20s var(--ease-in-out) infinite alternate;
+}
+@keyframes drift-sky {
+  from {
+    transform: translateX(-1.2%);
+  }
+  to {
+    transform: translateX(1.2%);
+  }
+}
+@keyframes drift-trees {
+  from {
+    transform: translateX(-2%);
+  }
+  to {
+    transform: translateX(2%);
+  }
+}
+@keyframes drift-ground {
+  from {
+    transform: translateX(-3%);
+  }
+  to {
+    transform: translateX(3%);
+  }
+}
+/* A few glowing spores drift across at a steady pace (linear: constant motion). They dim when
+   Mulch is unwell, because the scene should feel it too. */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.world[data-mood='sick'] {
+  --fly-alpha: 0.6;
+}
+.world[data-mood='ghoul'] {
+  --fly-alpha: 0.35;
+}
+.firefly {
+  position: absolute;
+  z-index: 1;
+  width: 0.28rem;
+  height: 0.28rem;
+  background: var(--color-candle);
+  box-shadow: 0 0 0.55rem 0.12rem rgb(255 209 102 / 0.65);
+  opacity: 0;
+  animation: firefly-drift var(--dur) linear var(--delay) infinite;
+}
+@keyframes firefly-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: calc(0.95 * var(--fly-alpha, 1));
+  }
+  50% {
+    opacity: calc(0.5 * var(--fly-alpha, 1));
+  }
+  88% {
+    opacity: calc(0.95 * var(--fly-alpha, 1));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+/* ---------- Mulch: idle blink, hatch, wilt, revive ---------- */
+/* Idle (state indication: he is alive): a blink every few seconds, drawn over the sprite. */
+.blink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  animation: blink 4.6s steps(1, end) 1.4s infinite;
+}
+@keyframes blink {
+  0%,
+  93% {
+    opacity: 0;
+  }
+  94%,
+  98% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Hatch (delight, first load only, 1.5s): the spore wiggles, cracks, splits, and Mulch pops out. */
+.mulch[data-hatching='true'] .sprite-layer--live {
+  animation: hatch-pop 1500ms var(--ease-out) both;
+}
+@keyframes hatch-pop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  80% {
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.spore {
+  --spore: calc(var(--sprite) * 0.3);
+  position: absolute;
+  z-index: 3;
+  width: var(--spore);
+  height: var(--spore);
+  left: calc(50% - var(--spore) / 2);
+  bottom: calc(4.2cqw + var(--sprite) * 0.02);
+  pointer-events: none;
+  filter: drop-shadow(0 0 0.6rem rgb(255 209 102 / 0.55));
+  animation: spore-wiggle 990ms steps(2, jump-none) both;
+}
+@keyframes spore-wiggle {
+  0% {
+    transform: rotate(-6deg);
+  }
+  25% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(9deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.spore-half {
+  position: absolute;
+  inset: 0;
+}
+.spore-half svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.spore-half--left {
+  clip-path: inset(0 50% 0 0);
+  animation: half-left 1500ms var(--ease-out) both;
+}
+.spore-half--right {
+  clip-path: inset(0 0 0 50%);
+  animation: half-right 1500ms var(--ease-out) both;
+}
+@keyframes half-left {
+  0%,
+  64% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-70%, 12%) rotate(-30deg);
+  }
+}
+@keyframes half-right {
+  0%,
+  64% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(70%, 12%) rotate(30deg);
+  }
+}
+.spore-crack {
+  position: absolute;
+  left: 47%;
+  top: 8%;
+  bottom: 8%;
+  width: 6%;
+  background: var(--color-cream);
+  opacity: 0;
+  animation: crack 1500ms steps(1, end) both;
+}
+@keyframes crack {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  46%,
+  64% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    opacity: 0;
+  }
+}
+.hatch-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--color-candle);
+  opacity: 0;
+  animation: hatch-spark 700ms var(--ease-out) 990ms both;
+}
+@keyframes hatch-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(calc(var(--i) * 60deg)) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 60deg)) translateX(calc(var(--spore) * 0.95));
+  }
+}
+/* Break (state indication, 1s): the old Mulch wilts away while the ghoul fades in, and a soft
+   ghoul-green glow blooms behind him. Ghoul green only ever appears for sick and ghoul. */
+.mulch-glow {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.world[data-mood='sick'] .mulch-glow,
+.world[data-mood='ghoul'] .mulch-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-ghoul) 50%, transparent),
+    transparent
+  );
+  opacity: 0.85;
+  animation:
+    glow-bloom 1000ms var(--ease-out) both,
+    glow-breathe 1.6s steps(2, jump-none) 1000ms infinite alternate;
+}
+/* The ghoul's spots glow in two soft steps, like the rest of his pixel animation. Opacity only. */
+@keyframes glow-breathe {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+.world[data-mood='revived'] .mulch-glow {
+  background: radial-gradient(closest-side, rgb(255 209 102 / 0.55), transparent);
+  opacity: 0.7;
+  animation: glow-bloom 800ms var(--ease-out) both;
+}
+@keyframes glow-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+.mulch[data-morph='wilt'] .sprite-layer--ghost {
+  animation: wilt-out 1000ms var(--ease-out) both;
+}
+.mulch[data-morph='wilt'] .sprite-layer--live {
+  animation: wilt-in 1000ms var(--ease-out) both;
+}
+@keyframes wilt-out {
+  to {
+    opacity: 0;
+    transform: translateY(5%) scaleY(0.9);
+  }
+}
+@keyframes wilt-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3%) scaleY(1.05);
+  }
+}
+/* Heal, revival (delight, 520ms): a small happy bounce as the ghoul turns back into Mulch. */
+.mulch[data-morph='revive'] .sprite-layer--ghost {
+  animation: fade-out 280ms var(--ease-out) both;
+}
+.mulch[data-morph='revive'] .sprite-layer--live {
+  animation: revive-bounce 520ms var(--ease-out) both;
+}
+@keyframes revive-bounce {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.92, 0.92);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-14%) scale(0.98, 1.04);
+  }
+  70% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Reset: the old sprite and the new one cross-fade quickly. */
+.mulch[data-morph='fade'] .sprite-layer--ghost {
+  animation: fade-out 250ms var(--ease-out) both;
+}
+.mulch[data-morph='fade'] .sprite-layer--live {
+  animation: fade-in 250ms var(--ease-out) both;
+}
+/* What Mulch says when poked fades in, so the text swap is not abrupt. */
+.lcd-line[data-said='true'] {
+  animation: line-in 220ms var(--ease-out) both;
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+/* ---------- The chart updates ---------- */
+/* Stat rows ease to their new colours, and the bars grow or shrink from the left. */
+.stat-row {
+  transition:
+    background-color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+.stat-icon,
+.stat-value {
+  transition: color 300ms var(--ease-out);
+}
+.mini-fill {
+  transition:
+    transform 500ms var(--ease-out),
+    background-color 300ms var(--ease-out);
+}
+/* The worst stat gets a quick nudge when it becomes the worst, so the eye lands on it. */
+.stat-row[data-worst='true'] {
+  animation: worst-nudge 260ms var(--ease-out) both;
+}
+@keyframes worst-nudge {
+  from {
+    transform: scale(1.04);
+  }
+}
+/* Symptoms appear one by one (a 70ms stagger). After Break they wait for the wilt to begin. */
+.symptoms li {
+  position: relative;
+  animation: symptom-in 280ms var(--ease-out) calc(var(--symptom-delay, 0ms) + var(--i, 0) * 70ms)
+    both;
+}
+.world[data-step='break'] .symptoms li {
+  --symptom-delay: 350ms;
+}
+@keyframes symptom-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* Heal: the Vet crosses each symptom off, in order, with a line that draws across. */
+.symptoms li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.62rem;
+  height: 0.14rem;
+  background: var(--color-ember);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-out);
+}
+.symptoms[data-crossing='true'] li::after {
+  transform: scaleX(1);
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+
+/* ---------- Heal: the firefly Vet flies out of its card to Mulch and back ----------
+   The flight itself is WAAPI on transform (see VetFlight.tsx). It hovers with a gentle bob and a
+   slight tilt, and its antennae and tail pulse with candlelight. */
+.vet-flyer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 80px;
+  height: 83px;
+  pointer-events: none;
+  will-change: transform;
+}
+.vet-flyer[data-state='hidden'] {
+  display: none;
+}
+.vet-flyer__tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: vet-hover 1.7s var(--ease-in-out) infinite alternate;
+}
+@keyframes vet-hover {
+  from {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(4px) rotate(3deg);
+  }
+}
+.vet-flyer__img {
+  display: block;
+  width: 80px;
+  height: 83px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 0.6rem rgb(255 209 102 / 0.4));
+}
+.vet-glow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 240 190 / 0.95),
+    rgb(255 209 102 / 0.55) 45%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  animation: glow-pulse 1.4s var(--ease-in-out) infinite alternate;
+}
+.vet-glow--left {
+  left: 27.9%;
+  top: 17.6%;
+}
+.vet-glow--right {
+  left: 93.4%;
+  top: 12.8%;
+  animation-delay: -0.4s;
+}
+.vet-glow--tail {
+  left: 35.8%;
+  top: 81.7%;
+  width: 40px;
+  height: 40px;
+  animation-delay: -0.8s;
+}
+@keyframes glow-pulse {
+  from {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+/* Sparkles twinkle around Mulch while the Vet treats him: staggered, twice each, then gone. */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.sparkle {
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: -0.45rem 0 0 -0.45rem;
+  background:
+    linear-gradient(var(--color-candle), var(--color-candle)) center / 100% 22% no-repeat,
+    linear-gradient(var(--color-candle), var(--color-candle)) center / 22% 100% no-repeat;
+  filter: drop-shadow(0 0 0.3rem rgb(255 209 102 / 0.8));
+  opacity: 0;
+  animation: sparkle 900ms var(--ease-out) calc(var(--i, 0) * 70ms) 2 both;
+}
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.7) translateY(-35%);
+  }
+}
+
+/* ---------- Reduced motion: fewer and gentler, not zero ----------
+   Movement goes: no shake, flight, drift, bob, blink, hatch, sparkles, bounce or wilt. What stays
+   is what helps: a short fade where something appears, changes or is replaced, and colour. */
+@media (prefers-reduced-motion: reduce) {
+  .scene-layer,
+  .firefly,
+  .blink,
+  .sprite-body[data-mood],
+  .vet-flyer__tilt,
+  .vet-glow,
+  .stat-row[data-worst='true'] {
+    animation: none;
+  }
+  .fireflies,
+  .spore,
+  .sparkles,
+  .vet-flyer {
+    display: none;
+  }
+  .key,
+  .mini-fill,
+  .symptoms li::after {
+    transition: none;
+  }
+  .mulch[data-hatching='true'] .sprite-layer--live,
+  .mulch[data-morph='wilt'] .sprite-layer--live,
+  .mulch[data-morph='revive'] .sprite-layer--live {
+    animation: fade-in 250ms var(--ease-out) both;
+  }
+  .mulch[data-morph='wilt'] .sprite-layer--ghost,
+  .mulch[data-morph='revive'] .sprite-layer--ghost {
+    animation: fade-out 250ms var(--ease-out) both;
+  }
+  .mulch-glow {
+    animation: fade-in 250ms var(--ease-out) both;
+  }
+  .symptoms li {
+    animation: fade-in 200ms var(--ease-out) both;
+  }
+  .symptoms[data-crossing='true'] li::after {
+    transform: scaleX(1);
+  }
+  .lcd-line[data-said='true'] {
+    animation: fade-in 200ms var(--ease-out) both;
+  }
+}

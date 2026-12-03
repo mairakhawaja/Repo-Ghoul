@@ -3,7 +3,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { contrastRatio } from './contrast.js';
-const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'styles.css'), 'utf8');
+const here = dirname(fileURLToPath(import.meta.url));
+/** The colour rules live in styles.css and motion.css; both are checked. */
+const css = ['styles.css', 'motion.css']
+  .map((file) => readFileSync(join(here, file), 'utf8'))
+  .join('\n');
 const collect = (prefix: string) =>
   Object.fromEntries(
     [...css.matchAll(new RegExp(`--${prefix}-([a-z]+):\\s*(#[0-9a-f]{6});`, 'gi'))].map((m) => [

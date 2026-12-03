@@ -12,20 +12,27 @@ export function sortWorstFirst(symptoms: readonly Symptom[]): Symptom[] {
 }
 
 /** Each symptom in plain language with a next step. Severity is written as a word. */
-export function SymptomList({ symptoms }: { symptoms: readonly Symptom[] }) {
+export function SymptomList({
+  symptoms,
+  crossing = false,
+}: {
+  symptoms: readonly Symptom[];
+  /** The Vet is treating them: each is crossed off in turn. */
+  crossing?: boolean;
+}) {
   return (
     <section className="findings" aria-labelledby="symptoms-heading">
       <h2 id="symptoms-heading">Symptoms</h2>
       {symptoms.length === 0 ? (
         <p>No symptoms. Mulch feels fine.</p>
       ) : (
-        <ul className="symptoms">
-          {sortWorstFirst(symptoms).map((s) => (
-            <li key={s.signal}>
+        <ul className="symptoms" {...(crossing ? { 'data-crossing': 'true' } : {})}>
+          {sortWorstFirst(symptoms).map((s, i) => (
+            <li key={s.signal} style={{ '--i': i } as React.CSSProperties}>
               <p>
-                <strong>{WORD[s.severity]}:</strong> {s.reason}
+                <strong>{WORD[s.severity]}:</strong> {s.reason}{' '}
+                <span className="next-step">Next step: {s.nextStep}</span>
               </p>
-              <p className="next-step">Next step: {s.nextStep}</p>
             </li>
           ))}
         </ul>

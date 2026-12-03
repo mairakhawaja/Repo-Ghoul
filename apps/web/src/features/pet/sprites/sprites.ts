@@ -45,3 +45,31 @@ export function gridToRects(grid: readonly string[], palette: Palette): Rect[] {
 export const spriteRects = (mood: Mood): Rect[] => gridToRects(GRIDS[mood], PALETTES[mood]);
 export const spriteGrid = (mood: Mood): readonly string[] => GRIDS[mood];
 export const spritePalette = (mood: Mood): Palette => PALETTES[mood];
+
+/** Moods whose eyes are two 2x2 blocks, so a blink can lower the top row of each. */
+const BLINKING: readonly Mood[] = ['happy', 'hungry', 'revived'];
+/**
+ * The pixels that close the eyes in a blink: the top row of each eye, in the body colour. A blink
+ * is drawn over the sprite, so Mulch's own pixels never change. Empty for moods that do not blink.
+ */
+export function blinkRects(mood: Mood): Rect[] {
+  if (!BLINKING.includes(mood)) return [];
+  const grid = GRIDS[mood];
+  const fill = PALETTES[mood].B;
+  if (fill === undefined) return [];
+  const lids: Rect[] = [];
+  grid.forEach((line, y) => {
+    let x = 0;
+    while (x < line.length) {
+      if (line.charAt(x) === 'E' && grid[y - 1]?.charAt(x) !== 'E') {
+        let end = x + 1;
+        while (end < line.length && line.charAt(end) === 'E') end += 1;
+        lids.push({ x, y, width: end - x, fill });
+        x = end;
+      } else {
+        x += 1;
+      }
+    }
+  });
+  return lids;
+}

@@ -3,6 +3,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 // Mood is shown as text: "Mood: <strong>ghoul</strong>" inside the pet card.
 const mood = (page: Page) => page.locator('.pet-mood strong');
+// The page sets data-motion="idle" when nothing is animating. Axe and layout checks look at the
+// settled page, not a frame in the middle of a fade.
+const settle = (page: Page) =>
+  page.waitForSelector('.world[data-motion="idle"]', { timeout: 15000 });
 
 test('healthy is the default scenario', async ({ page }) => {
   await page.goto('/');
@@ -56,6 +60,7 @@ for (const [button, expected] of [
     await page.goto('/');
     await page.getByRole('button', { name: button }).click();
     await expect(mood(page)).toHaveText(expected);
+    await settle(page);
     const { violations } = await new AxeBuilder({ page }).analyze();
     const bad = violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
     expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
@@ -73,6 +78,7 @@ test.describe('at 360px', () => {
       await page.goto('/');
       await page.getByRole('button', { name: button }).click();
       await expect(mood(page)).toHaveText(expected);
+      await settle(page);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

@@ -61,7 +61,30 @@ describe('VetPanel', () => {
     expect(h).toContain('Copy prompt');
     expect(h).toContain('role="status"');
   });
-  it('renders nothing when there is nothing to fix', () => {
-    expect(renderToStaticMarkup(createElement(VetPanel, { symptoms: [] }))).toBe('');
+  it('says the Vet is on call when there is nothing to fix, with no prompt or copy button', () => {
+    const h = renderToStaticMarkup(createElement(VetPanel, { symptoms: [] }));
+    expect(h).toContain('Vet on call');
+    expect(h).toContain('Dr. Glow is on call.');
+    expect(h).not.toContain('<pre');
+    expect(h).not.toContain('Copy prompt');
+  });
+  it('shows the Vet as a decorative picture, so the text carries the meaning', () => {
+    for (const symptoms of [[], [sym('tests', 'bad')]]) {
+      const h = renderToStaticMarkup(createElement(VetPanel, { symptoms }));
+      expect(h).toContain('class="vet-portrait"');
+      expect(h).toMatch(/<img[^>]*alt=""/);
+    }
+  });
+  it('keeps the perch in place and marks it empty while the Vet is away', () => {
+    const away = renderToStaticMarkup(createElement(VetPanel, { symptoms: [], away: true }));
+    expect(away).toContain('data-away="true"');
+    expect(away).toContain('class="vet-portrait"');
+  });
+  it('is the prominent panel in the sick and ghoul moods', () => {
+    const loud = renderToStaticMarkup(
+      createElement(VetPanel, { symptoms: [sym('tests', 'bad')], alert: true }),
+    );
+    expect(loud).toContain('vet vet--alert');
+    expect(loud).toContain('Fix with the Vet');
   });
 });

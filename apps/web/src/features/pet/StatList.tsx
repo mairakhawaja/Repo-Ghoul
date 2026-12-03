@@ -33,7 +33,7 @@ export function StatList({ pet }: { pet: CheckedPet }) {
                     {name === worst && <span className="worst-tag">Worst</span>} {value}/100
                   </span>
                   <span className="mini-bar" aria-hidden="true">
-                    <span className="mini-fill" style={{ width: `${value}%` }} />
+                    <span className="mini-fill" style={{ transform: `scaleX(${value / 100})` }} />
                   </span>
                 </>
               )}

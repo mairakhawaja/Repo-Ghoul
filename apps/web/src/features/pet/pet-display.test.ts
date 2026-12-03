@@ -57,7 +57,9 @@ describe('mulchLine', () => {
 describe('PetStage (the LCD)', () => {
   const html = renderToStaticMarkup(createElement(PetStage, { pet: pet() }));
   it('shows health as a big number and the line as text', () => {
-    expect(html).toContain('<strong class="health-number">42</strong>');
+    // The number is a row of digit spans (the transitions.dev pop-in), so read its text.
+    const number = /<strong class="health-number t-digit-group">(.*?)<\/strong>/.exec(html)?.[1];
+    expect(number?.replace(/<[^>]+>/g, '')).toBe('42');
     expect(html).toContain('<span class="health-max">/100</span>');
     expect(html).toContain('3 tests are failing. I feel funny.');
   });

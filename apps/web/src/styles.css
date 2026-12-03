@@ -89,14 +89,7 @@ code {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+/* Reduced motion is handled feature by feature at the end of motion.css. */
 
 /* ---------- Mood theming: the whole page reacts ---------- */
 .world {
@@ -300,6 +293,7 @@ code {
 }
 /* The recess the screen sits in. */
 .bezel {
+  position: relative;
   padding: 0.55rem;
   background: var(--color-dusk);
   border-radius: 1.1rem;
@@ -316,7 +310,8 @@ code {
     inset 0 0 1.4rem rgb(255 209 102 / 0.28),
     inset 0 0 0 0.12rem rgb(0 0 0 / 0.6);
 }
-/* Dot-matrix grid and faint scanlines over the whole screen. Kept light so text stays readable. */
+/* Over everything (Mulch, text) only a whisper of grid and scanlines, so the sprite stays crisp.
+   The stronger dot-matrix grid sits on the background layers only (`.lcd-scene::after`). */
 .lcd::after {
   content: '';
   position: absolute;
@@ -324,9 +319,9 @@ code {
   z-index: 5;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgb(20 8 28 / 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(20 8 28 / 0.1) 1px, transparent 1px),
-    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 4px);
+    linear-gradient(to right, rgb(20 8 28 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 8 28 / 0.035) 1px, transparent 1px),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 4px);
   background-size:
     3px 3px,
     3px 3px,
@@ -338,19 +333,19 @@ code {
   container-type: size;
   overflow: hidden;
   background-color: var(--color-plum);
-  background-image:
-    url('./assets/scene/ground.webp'), url('./assets/scene/trees.webp'),
-    url('./assets/scene/sky.webp');
-  background-size:
-    100% auto,
-    100% auto,
-    cover;
-  background-position:
-    center bottom,
-    center bottom,
-    78% center;
-  background-repeat: no-repeat;
   image-rendering: pixelated;
+}
+/* The strong dot-matrix grid: on the background only, under Mulch, so he stays crisp. */
+.lcd-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(20 8 28 / 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 8 28 / 0.2) 1px, transparent 1px);
+  background-size: 3px 3px;
 }
 /* The mood tint sits under Mulch, so Mulch keeps his own colours. */
 .lcd-scene::before {
@@ -421,23 +416,59 @@ code {
   line-height: 1.3;
   border-top: 0.15rem solid var(--color-dusk);
 }
-/* Mulch stands on the ground path. Size is a whole multiple of the 24px grid so pixels stay sharp. */
-.lcd-scene .sprite {
+/* Mulch stands on the ground path. His size is a whole multiple of the 24px grid so pixels stay sharp. */
+.mulch,
+.spore,
+.poke {
   --sprite: min(86cqw, 92cqh);
-  position: absolute;
-  z-index: 2;
-  width: var(--sprite);
-  left: calc(50% - var(--sprite) / 2);
-  bottom: calc(4.2cqw - var(--sprite) / 24);
-  height: auto;
-  aspect-ratio: 1;
-  display: block;
-  image-rendering: pixelated;
 }
 @supports (width: round(down, 100px, 24px)) {
-  .lcd-scene .sprite {
+  .mulch,
+  .spore,
+  .poke {
     --sprite: round(down, min(86cqw, 92cqh), 24px);
   }
+}
+.mulch,
+.poke {
+  position: absolute;
+  width: var(--sprite);
+  height: var(--sprite);
+  left: calc(50% - var(--sprite) / 2);
+  bottom: calc(4.2cqw - var(--sprite) / 24);
+}
+.mulch {
+  z-index: 2;
+  transform-origin: 50% 100%;
+}
+/* The button over Mulch: poke him with a click, a tap, Enter or Space. */
+.poke {
+  z-index: 3;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  --focus: var(--color-candle);
+}
+.sprite-layer,
+.sprite-body {
+  position: absolute;
+  inset: 0;
+}
+.sprite-layer {
+  transform-origin: 50% 100%;
+}
+.sprite-layer--ghost {
+  pointer-events: none;
+}
+.sprite {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
 }
 /* The keys: three chunky physical buttons with a pressed-down state. */
 .keys {
@@ -489,7 +520,7 @@ code {
 .clipboard {
   --focus: var(--color-plum);
   position: relative;
-  padding: 1.9rem 0.8rem 0.75rem;
+  padding: 1.9rem 0.8rem 0.5rem;
   background:
     linear-gradient(var(--shade), var(--shade)),
     repeating-linear-gradient(95deg, #7a4d2c 0 0.5rem, var(--color-brown) 0.5rem 1.1rem);
@@ -524,7 +555,7 @@ code {
 }
 .paper {
   position: relative;
-  padding: 0.8rem 1rem 0.5rem;
+  padding: 0.8rem 1rem 0.4rem;
   background-color: var(--color-cream);
   background-image: repeating-linear-gradient(
     to bottom,
@@ -533,6 +564,17 @@ code {
   );
   color: var(--color-plum);
   border-radius: 0.3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-3);
+}
+.paper > * {
+  min-width: 0;
+}
+.paper > .chart-head,
+.paper > .stats-block h2 {
+  margin-top: 0;
 }
 .chart-head {
   display: flex;
@@ -585,31 +627,6 @@ code {
 .field-value {
   font-size: 1rem;
   font-weight: 800;
-}
-.chart-grid {
-  display: grid;
-  gap: var(--space-3);
-  grid-template-columns: minmax(0, 1fr);
-}
-.chart-grid > * {
-  min-width: 0;
-}
-/* On a phone the left column dissolves: stats, then symptoms, then the Vet. */
-.chart-left,
-.chart-right {
-  display: contents;
-}
-.stats-block {
-  order: 1;
-}
-.findings {
-  order: 2;
-}
-.vet {
-  order: 3;
-}
-.chart-right .fine-print {
-  order: 4;
 }
 .paper h2 {
   color: var(--color-plum);
@@ -670,8 +687,10 @@ code {
 }
 .mini-fill {
   display: block;
+  width: 100%;
   height: 100%;
   background: var(--color-ember);
+  transform-origin: left center;
 }
 /* The worst stat stands out in every mood, in words as well as colour. */
 .stat-row[data-worst='true'] {
@@ -716,12 +735,13 @@ code {
   color: var(--color-plum);
 }
 .symptoms li {
-  font-size: 0.85rem;
-  line-height: 1.3;
+  font-size: 0.8rem;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 .symptoms p {
   margin: 0;
+  line-height: 1.25;
 }
 .next-step {
   color: var(--color-brown);
@@ -730,13 +750,57 @@ code {
   font-size: 0.85rem;
 }
 
-/* ---------- Fix with the Vet ---------- */
+/* ---------- The Vet card: "on call", and "Fix with the Vet" when there is something to fix ---------- */
 .vet {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: start;
   padding-top: var(--space-2);
   border-top: 0.15rem dashed var(--color-brown);
 }
+.vet > h2,
+.vet > p {
+  grid-column: 2;
+}
+.vet > .vet-actions,
+.vet > .next-step[role='status'] {
+  grid-column: 1 / -1;
+}
+.vet h2 {
+  margin-bottom: var(--space-1);
+  font-size: 1rem;
+  font-weight: 900;
+}
 .vet p {
+  margin: 0 0 var(--space-1);
   font-size: 0.85rem;
+}
+/* The empty perch keeps its size while the Vet is out treating Mulch. */
+.vet-nest {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5.2rem;
+  border-radius: 0.5rem;
+}
+.vet--oncall .vet-nest {
+  grid-row: 1 / span 3;
+}
+.vet-nest[data-away='true'] {
+  outline: 0.12rem dashed rgb(107 66 38 / 0.5);
+  outline-offset: -0.2rem;
+}
+.vet-nest[data-away='true'] .vet-portrait {
+  visibility: hidden;
+}
+.vet-portrait {
+  display: block;
+  width: 80px;
+  height: 83px;
+  image-rendering: pixelated;
 }
 .vet-actions {
   display: flex;
@@ -762,13 +826,9 @@ code {
 .vet .next-step {
   margin: var(--space-1) 0 0;
 }
-/* Sick or ghoul: the Vet panel is the loudest thing on the chart. */
+/* Sick or ghoul: the Vet card is the loudest thing on the chart. */
 .vet--alert {
   --focus: var(--color-candle);
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  column-gap: var(--space-3);
-  align-items: start;
   padding: 0.75rem;
   background: var(--color-plum);
   color: var(--color-cream);
@@ -777,20 +837,11 @@ code {
   box-shadow: 0.3rem 0.3rem 0 var(--color-ember);
 }
 .vet--alert h2 {
-  grid-column: 2;
-  margin-bottom: var(--space-1);
   color: var(--color-candle);
-  font-size: 1.2rem;
-  font-weight: 900;
+  font-size: 1.25rem;
 }
-.vet--alert > p:first-of-type {
-  grid-column: 2;
-  margin-bottom: var(--space-2);
-  line-height: 1.35;
-}
-.vet--alert > .vet-actions,
-.vet--alert > .next-step {
-  grid-column: 1 / -1;
+.vet--alert .vet-nest[data-away='true'] {
+  outline-color: rgb(255 209 102 / 0.5);
 }
 .vet--alert .prompt {
   background: var(--color-dusk);
@@ -802,13 +853,6 @@ code {
   background: var(--color-candle);
   border-color: var(--edge-candle);
   box-shadow: 0 0.2rem 0 var(--edge-candle);
-}
-.vet-bee {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  width: 4.5rem;
-  height: 4.5rem;
-  image-rendering: pixelated;
 }
 
 /* ---------- Fine print ---------- */
@@ -833,14 +877,7 @@ code {
   margin: 0;
 }
 
-/* ---------- Sprite: Mulch ---------- */
-.sprite {
-  display: block;
-  width: min(100%, 15rem);
-  height: auto;
-  aspect-ratio: 1;
-  image-rendering: pixelated;
-}
+/* ---------- Sprite: Mulch (idle bob and glow; the rest is in motion.css) ---------- */
 @keyframes sprite-bounce {
   0% {
     transform: translateY(0);
@@ -849,36 +886,17 @@ code {
     transform: translateY(-4%);
   }
 }
-@keyframes sprite-glow {
-  0% {
-    filter: drop-shadow(0 0 0 var(--color-ghoul));
-  }
-  50% {
-    filter: drop-shadow(0 0 0.5rem var(--color-ghoul));
-  }
+.sprite-body[data-mood='happy'] {
+  animation: sprite-bounce 2.4s steps(2, jump-none) infinite;
 }
-@keyframes sprite-pop {
-  0% {
-    transform: scale(0.8);
-  }
-  50% {
-    transform: scale(1.1);
-  }
+.sprite-body[data-mood='hungry'] {
+  animation: sprite-bounce 2.8s steps(2, jump-none) infinite;
 }
-.sprite--happy {
-  animation: sprite-bounce 0.8s steps(2, jump-none) infinite;
-}
-.sprite--hungry {
-  animation: sprite-bounce 2s steps(2, jump-none) infinite;
-}
-.sprite--sick {
+.sprite-body[data-mood='sick'] {
   animation: sprite-bounce 3s steps(2, jump-none) infinite;
 }
-.sprite--ghoul {
-  animation: sprite-glow 1.6s steps(2, jump-none) infinite;
-}
-.sprite--revived {
-  animation: sprite-pop 0.8s steps(3, jump-none) 1;
+.sprite-body[data-mood='revived'] {
+  animation: sprite-bounce 2.4s steps(2, jump-none) infinite;
 }
 
 /* ---------- Wide screens: device left, clipboard right, no scrolling ---------- */
@@ -894,8 +912,8 @@ code {
     gap: var(--space-5);
   }
   .page {
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
   }
   .intro {
     display: grid;
@@ -903,7 +921,7 @@ code {
     align-items: end;
     gap: var(--space-4);
     max-width: none;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.45rem;
   }
   .intro-title .tagline {
     margin: 0;
@@ -941,16 +959,43 @@ code {
     gap: var(--space-2) var(--space-4);
     margin-left: auto;
   }
-  .chart-grid {
-    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  .paper[data-kind='checked'] {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    grid-template-areas:
+      'head head'
+      'stats symptoms'
+      'vet vet'
+      'fine fine';
+    grid-template-rows: auto 1fr auto auto;
     gap: var(--space-2) var(--space-4);
-    align-items: start;
   }
-  .chart-left,
-  .chart-right {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
+  .paper[data-kind='checked'] > .stats-block,
+  .paper[data-kind='checked'] > .findings {
+    align-self: start;
+  }
+  .paper[data-kind='checked'] > .chart-head {
+    grid-area: head;
+  }
+  .paper[data-kind='checked'] > .stats-block {
+    grid-area: stats;
+  }
+  .paper[data-kind='checked'] > .findings {
+    grid-area: symptoms;
+  }
+  .paper[data-kind='checked'] > .fine-print {
+    grid-area: fine;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-3);
+    margin-top: 0;
+  }
+  .paper[data-kind='checked'] > .fine-print > p:last-child {
+    flex-basis: 100%;
+  }
+  .paper[data-kind='checked'] > .vet {
+    grid-area: vet;
+    align-self: end;
   }
 }
 @media (max-width: 24rem) {

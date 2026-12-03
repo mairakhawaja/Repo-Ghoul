@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Sprite } from '../Sprite.js';
 import {
+  blinkRects,
   gridToRects,
   SPRITE_ALT,
   spriteGrid,
@@ -55,5 +56,28 @@ describe('Sprite', () => {
     expect(html).toContain(`sprite--${mood}`);
     expect(html).toContain('shape-rendering="crispEdges"');
     expect(html).toContain('viewBox="0 0 24 24"');
+  });
+});
+describe('blinkRects', () => {
+  it('lowers the top row of both eyes for the moods that blink', () => {
+    for (const mood of ['happy', 'hungry', 'revived'] as const) {
+      const lids = blinkRects(mood);
+      expect(lids).toHaveLength(2);
+      for (const lid of lids) {
+        expect(lid.width).toBe(2);
+        expect(lid.fill).toBe('#f4efe6');
+      }
+    }
+  });
+  it('does not blink when sick or a ghoul, whose eyes are drawn differently', () => {
+    expect(blinkRects('sick')).toEqual([]);
+    expect(blinkRects('ghoul')).toEqual([]);
+  });
+  it('covers only pixels that are an eye in the sprite, on its top row', () => {
+    const grid = spriteGrid('happy');
+    for (const lid of blinkRects('happy')) {
+      expect(grid[lid.y]?.slice(lid.x, lid.x + lid.width)).toBe('EE');
+      expect(grid[lid.y - 1]?.charAt(lid.x)).not.toBe('E');
+    }
   });
 });

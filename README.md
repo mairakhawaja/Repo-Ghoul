@@ -44,7 +44,7 @@ Hooks live in `.kiro/hooks/`: `inject-symptoms-on-prompt`, `mulch-says-line-on-p
 Design and motion work used these Agent Skills, installed in `.kiro/skills/` (see `docs/kiro-journal.md`):
 - [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache 2.0). Design critique and detector.
 - [animate and review-animations](https://github.com/emilkowalski/skills) by Emil Kowalski (MIT). Motion guidance.
-- [transitions.dev](https://transitions.dev) by Jakub Antalik. The skill stays on the developer's disk and is git-ignored, because its licence forbids republishing the library. We keep only the transitions we use in our own CSS, with the transitions.dev credit comment intact.
+- [transitions.dev](https://transitions.dev) by Jakub Antalik. The skill stays on the developer's disk and is git-ignored, because its licence forbids republishing the library. We keep only the transition we use (number pop-in, in `apps/web/src/number-pop-in.css`) with the transitions.dev credit comment intact.
 ## Configuration
 
 Repo Ghoul works with no configuration. To leave files out of the file-based checks (TODO notes and the image alt-text check), add `repoghoul.config.json` to the root of the project you scan:
