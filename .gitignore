@@ -10,5 +10,3 @@ coverage/
 .repoghoul/
 test-results/
 playwright-report/
-# Third-party skill kept on disk only (transitions.dev licence forbids republishing the library)
-.kiro/skills/transitions-dev/
