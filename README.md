@@ -1,6 +1,6 @@
 # Repo Ghoul
 
-**Demo video:** [PASTE YOUTUBE LINK]
+**Demo video:** https://youtu.be/PC_BZm657GA?si=cEInFLp6UNDkOjCu
 
 A 1990s-style virtual pet (Mulch, a spore sprite) that lives in your repository and reflects its real health: tests, dependencies, lint, TODOs, recency and accessibility. Neglect turns Mulch into a ghoul. Healing the project revives it. An AI Vet (a Kiro agent) diagnoses the symptoms and fixes the code.
 
